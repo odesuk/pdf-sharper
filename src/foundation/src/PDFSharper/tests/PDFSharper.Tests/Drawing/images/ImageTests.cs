@@ -1,0 +1,263 @@
+// PDFSharper - A .NET library for processing PDF
+// See the LICENSE file in the solution root for more information.
+
+using System.IO;
+using System.Reflection;
+using PDFSharper.Diagnostics;
+using PDFSharper.Drawing;
+using PDFSharper.Fonts;
+using PDFSharper.Pdf;
+using PDFSharper.Pdf.Advanced;
+using PDFSharper.Pdf.Filters;
+using PDFSharper.Pdf.IO;
+using PDFSharper.Quality;
+using PDFSharper.Snippets.Font;
+using PDFSharper.TestHelper;
+using Xunit;
+
+namespace PDFSharper.Tests.Drawing
+{
+    [Collection("PDFSharper")]
+    public class ImageTests
+    {
+        [Fact]
+        public void PDF_with_Images()
+        {
+            // Create a new PDF document.
+            var document = new PdfDocument();
+            document.Info.Title = "Created with PDFSharper";
+
+            document.Options.EnableCcittCompressionForBilevelImages = true;
+            document.Options.FlateEncodeMode = PdfFlateEncodeMode.BestCompression; // Makes CCITT compression obsolete.
+            //document.Options.FlateEncodeMode = PdfFlateEncodeMode.BestSpeed; // Some images will use CCITT compression, e.g. BlackwhiteTXT.bmp.
+            document.Options.UseFlateDecoderForJpegImages = PdfUseFlateDecoderForJpegImages.Automatic;
+
+            // Create an empty page in this document.
+            var page = document.AddPage();
+
+            // Get an XGraphics object for drawing on this page.
+            var gfx = XGraphics.FromPdfPage(page);
+
+            // Draw two lines with a red default pen.
+            var width = page.Width.Point;
+            var height = page.Height.Point;
+            gfx.DrawLine(XPens.Red, 0, 0, width, height);
+            gfx.DrawLine(XPens.Red, width, 0, 0, height);
+
+            // Draw a circle with a red pen which is 1.5 point thick.
+            var r = width / 5;
+            gfx.DrawEllipse(new XPen(XColors.Red, 1.5), XBrushes.White, new XRect(width / 2 - r, height / 2 - r, 2 * r, 2 * r));
+
+            // Create a font.
+            var font = new XFont("Arial", 20, XFontStyleEx.BoldItalic);
+
+            // Draw the text.
+            gfx.DrawString("Hello, dotnet 6.0!", font, XBrushes.Black,
+                new XRect(0, 0, width, height), XStringFormats.Center);
+
+            //var imagePath = "pdfsharp/images/samples/jpeg/windows7problem.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/TruecolorNoAlpha.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/truecolorA.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/PowerBooks_CMYK.jpg"; // OK. Starts with EXIF header, not JFIF header.
+            //var imagePath = "pdfsharp/images/samples/jpeg/indexedmonoA.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/grayscaleNoAlpha.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/grayscaleA.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/color8A.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/color4A.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/blackwhiteA.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/Balloons_CMYK.jpg"; // OK
+            //var imagePath = "pdfsharp/images/samples/jpeg/Balloons_CMYK - Copy.jpg"; // OK
+
+            //var imagePath = "pdfsharp/images/samples/bmp/BlackwhiteA.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/BlackwhiteA2.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/BlackwhiteTXT.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/Color4A.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/Color8A.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/GrayscaleA.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/IndexedmonoA.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/Test_OS2.bmp"; // NYI!
+            //var imagePath = "pdfsharp/images/samples/bmp/TruecolorA.bmp"; // OK
+            //var imagePath = "pdfsharp/images/samples/bmp/TruecolorMSPaint.bmp"; // OK
+
+            //var imagePath = "pdfsharp/images/samples/png/windows7problem.png"; // NYI
+            //var imagePath = "pdfsharp/images/samples/png/truecolorAlpha.png"; // OK
+            //var imagePath = "pdfsharp/images/samples/png/truecolorA.png"; // OK
+            //var imagePath = "pdfsharp/images/samples/png/indexedmonoA.png"; // NYI
+            //var imagePath = "pdfsharp/images/samples/png/grayscaleAlpha.png"; // NYI
+            //var imagePath = "pdfsharp/images/samples/png/grayscaleA.png"; // NYI
+            //var imagePath = "pdfsharp/images/samples/png/color8A.png"; // OK
+            //var imagePath = "pdfsharp/images/samples/png/color4A.png"; // NYI
+            //var imagePath = "pdfsharp/images/samples/png/blackwhiteA.png"; // NYI
+
+            //var imagePath = "pdfsharp/images/samples/MigraDoc.bmp"; // ARGB32
+            //var imagePath = "pdfsharp/images/samples/Logo landscape.bmp"; // RGB24
+            //var imagePath = "pdfsharp/images/samples/Logo landscape MS Paint.bmp"; // RGB24
+            //var imagePath = "pdfsharp/images/samples/Logo landscape 256.bmp"; // Palette8
+            //var imagePath = "pdfsharp/images/samples/MigraDoc.png"; // ARGB32
+            //var imagePath = "pdfsharp/images/samples/Logo landscape.png"; // RGB24
+            //var imagePath = "pdfsharp/images/samples/Logo landscape 256.png"; // Palette8
+
+            var imagePath = "pdfsharp-6.x/images/jpeg/extern/Zoo_JPEG_8BIM.jpg"; // OK
+
+            var fullName = IOUtility.GetAssetsPath(imagePath)!;
+            var image = XImage.FromFile(fullName);
+
+            gfx.DrawImage(image, 100, 100, 100, 100);
+
+            // Save the document...
+            string filename = PdfFileUtility.GetTempPdfFileName("ImageTests");
+            document.Save(filename);
+            // ...and start a viewer.
+            PdfFileUtility.ShowDocumentIfDebugging(filename);
+        }
+
+        [Fact]
+        public void WriteAndRead_PDF_with_FlateDecode()
+        {
+            PDFSharperCore.ResetAll();
+            // Create a new PDF document.
+            var document = new PdfDocument();
+            document.Info.Title = "Created with PDFSharper";
+
+            // Set compression options.
+            document.Options.EnableCcittCompressionForBilevelImages = true;
+            document.Options.FlateEncodeMode = PdfFlateEncodeMode.BestCompression;
+            document.Options.UseFlateDecoderForJpegImages = PdfUseFlateDecoderForJpegImages.Always; // Deflate images.
+            document.Options.NoCompression = false;
+            document.Options.CompressContentStreams = true; // Deflate contents.
+
+            // Create an empty page in this document.
+            var page = document.AddPage();
+
+            // Get an XGraphics object for drawing on this page.
+            var gfx = XGraphics.FromPdfPage(page);
+
+            // Draw two lines with a red default pen.
+            var width = page.Width.Point;
+            var height = page.Height.Point;
+            gfx.DrawLine(XPens.Red, 0, 0, width, height);
+            gfx.DrawLine(XPens.Red, width, 0, 0, height);
+
+            // Draw a circle with a red pen which is 1.5 point thick.
+            var r = width / 5;
+            gfx.DrawEllipse(new XPen(XColors.Red, 1.5), XBrushes.White, new XRect(width / 2 - r, height / 2 - r, 2 * r, 2 * r));
+
+            // Create a font.
+            var font = new XFont("Arial", 20, XFontStyleEx.BoldItalic);
+
+            // Draw the text.
+            gfx.DrawString("Hello, dotnet 6.0!", font, XBrushes.Black,
+                new XRect(0, 0, width, height), XStringFormats.Center);
+
+            var imagePaths = new[]
+            {
+                "pdfsharp/images/samples/jpeg/Balloons_CMYK - Copy.jpg",
+                "pdfsharp/images/samples/jpeg/Balloons_CMYK.jpg",
+                "pdfsharp/images/samples/jpeg/blackwhiteA.jpg",
+                "pdfsharp/images/samples/jpeg/color4A.jpg",
+                "pdfsharp/images/samples/jpeg/color8A.jpg",
+                "pdfsharp/images/samples/jpeg/grayscaleA.jpg",
+                "pdfsharp/images/samples/jpeg/grayscaleNoAlpha.jpg",
+                "pdfsharp/images/samples/jpeg/indexedmonoA.jpg",
+                "pdfsharp/images/samples/jpeg/PowerBooks_CMYK.jpg",
+                "pdfsharp/images/samples/jpeg/truecolorA.jpg",
+                "pdfsharp/images/samples/jpeg/TruecolorNoAlpha.jpg",
+                "pdfsharp/images/samples/jpeg/windows7problem.jpg"
+            };
+
+            // Attempt to avoid "Out of memory" under .NET 4.7.2.
+            GC.Collect();
+            GC.WaitForFullGCComplete();
+
+            int offset = 0;
+            int imageHeight = 800 / imagePaths.Length;
+            foreach (var imagePath in imagePaths)
+            {
+                var fullName = IOUtility.GetAssetsPath(imagePath)!;
+                var image = XImage.FromFile(fullName);
+
+                gfx.DrawImage(image, 10, 10 + offset, imageHeight, imageHeight);
+
+                offset += imageHeight;
+            }
+
+            // Save the document.
+            string filename = PdfFileUtility.GetTempPdfFileName("FlateDecodeImageTest");
+            document.Save(filename);
+            PdfFileUtility.ShowDocumentIfDebugging(filename);
+
+            // Load the document.
+            var docRead = PdfReader.Open(filename);
+
+            // Inflate and extract images.
+            var assembly = Assembly.GetExecutingAssembly();
+            var dir = Path.GetDirectoryName(assembly.GetOriginalLocation()) ?? throw new Exception();
+            foreach (var readPage in docRead.Pages)
+            {
+                var resources = readPage.Elements.GetDictionary("/Resources");
+                if (resources is null)
+                    continue;
+                var xObjects = resources.Elements.GetDictionary("/XObject");
+                if (xObjects is null)
+                    continue;
+                var items = xObjects.Elements.Values;
+                foreach (var item in items)
+                {
+                    var reference = item as PdfReference;
+                    if (reference is null)
+                        continue;
+                    var xObject = reference.Value as PdfDictionary;
+                    if (xObject is null || xObject.Elements.GetString("/Subtype") != "/Image")
+                        continue;
+
+                    ExportJpeg(xObject);
+                }
+            }
+
+            void ExportJpeg(PdfDictionary image)
+            {
+                // TODO Check filter types. This works for "/Filter [/FlateDecode /DCTDecode]" only.
+                var imageFilename = Path.Combine(dir, $"image-{Guid.NewGuid():N}.jpg");
+
+                var stream = image.Stream.Value;
+                var fd = new FlateDecode();
+                var decoded = fd.Decode(stream);
+                using var fs = new FileStream(imageFilename, FileMode.Create, FileAccess.Write);
+                using var bw = new BinaryWriter(fs);
+                bw.Write(decoded);
+                bw.Flush();
+            }
+        }
+
+        [Fact]
+        void PDF_with_Image_from_stream()
+        {
+            // Attempt to avoid "image file locked" under .NET 4.7.2.
+            GC.Collect();
+            GC.WaitForFullGCComplete();
+
+            {
+                var document = new PdfDocument();
+                var page = document.AddPage();
+                var gfx = XGraphics.FromPdfPage(page);
+
+                var imagePath = IOUtility.GetAssetsPath("pdfsharp/images/samples/jpeg/truecolorA.jpg")!;
+
+                var stream = new FileStream(imagePath, FileMode.Open);
+                using var xImage = XImage.FromStream(stream);
+
+                gfx.DrawImage(xImage, 100, 100, 100, 100);
+
+                // Save the document...
+                var filename = PdfFileUtility.GetTempPdfFileName("ImageFromStream");
+                document.Save(filename);
+                // ...and start a viewer.
+                PdfFileUtility.ShowDocumentIfDebugging(filename);
+            }
+
+            // Attempt to avoid "image file locked" under .NET 4.7.2.
+            GC.Collect();
+            GC.WaitForFullGCComplete();
+        }
+    }
+}

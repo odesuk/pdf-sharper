@@ -8,10 +8,10 @@ using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.IO;
 using MigraDoc.GrammarByExample;
 using MigraDoc.Rendering;
-using PdfSharp;
-using PdfSharp.Drawing;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
+using PDFSharper;
+using PDFSharper.Drawing;
+using PDFSharper.Pdf;
+using PDFSharper.Pdf.IO;
 
 namespace GdiGrammarByExample
 {
@@ -140,13 +140,13 @@ namespace GdiGrammarByExample
             {
                 pdfResultDocument = new PdfDocument();
 #if CORE
-                pdfResultDocument.Info.Title = "PDFsharp Unit Tests based on Core build";
+                pdfResultDocument.Info.Title = "PDFSharper Unit Tests based on Core build";
 #elif GDI
-                pdfResultDocument.Info.Title = "PDFsharp Unit Tests based on GDI+";
+                pdfResultDocument.Info.Title = "PDFSharper Unit Tests based on GDI+";
 #elif WPF
-                pdfResultDocument.Info.Title = "PDFsharp Unit Tests based on WPF";
+                pdfResultDocument.Info.Title = "PDFSharper Unit Tests based on WPF";
 #else
-                pdfResultDocument.Info.Title = "PDFsharp Unit Tests";
+                pdfResultDocument.Info.Title = "PDFSharper Unit Tests";
 #warning Unsupported platform.
 #endif
                 pdfResultDocument.Info.Author = "Stefan Lange";

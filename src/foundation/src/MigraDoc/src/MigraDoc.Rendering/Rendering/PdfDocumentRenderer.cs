@@ -6,8 +6,8 @@ using System.Reflection;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.Rendering.Internals;
 using MigraDoc.Rendering.Resources;
-using PdfSharp.Pdf;
-using PdfSharp.Drawing;
+using PDFSharper.Pdf;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering
 {
@@ -134,7 +134,7 @@ namespace MigraDoc.Rendering
         {
             PrepareDocumentRenderer(true);
 
-            // Add embedded files that are defined in MigraDoc _document to PDFsharp PdfDocument.
+            // Add embedded files that are defined in MigraDoc _document to PDFSharper PdfDocument.
             var pdfDocument = PdfDocument;
             foreach (var item in _document?.EmbeddedFiles ?? NRT.ThrowOnNull<EmbeddedFiles>())
             {

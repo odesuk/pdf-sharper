@@ -2,8 +2,8 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Globalization;
-using PdfSharp;
-using PdfSharp.Drawing;
+using PDFSharper;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 
 namespace MigraDoc.Rendering

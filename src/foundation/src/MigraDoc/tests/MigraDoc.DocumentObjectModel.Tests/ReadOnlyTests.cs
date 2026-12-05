@@ -9,7 +9,7 @@ using FluentAssertions;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class ReadOnlyTests
     {
         [Theory]

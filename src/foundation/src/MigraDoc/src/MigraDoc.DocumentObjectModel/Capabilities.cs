@@ -1,4 +1,4 @@
-// PDFsharp - A .NET library for processing PDF
+// PDFSharper - A .NET library for processing PDF
 // See the LICENSE file in the solution root for more information.
 
 namespace MigraDoc
@@ -9,7 +9,7 @@ namespace MigraDoc
     /// </summary>
     public static class Capabilities
     {
-        // Duplicated from PDFsharp. TODO Unify.
+        // Duplicated from PDFSharper. TODO Unify.
         /// <summary>
         /// Defines the action to be taken if a requested feature is not available
         /// in the current build.
@@ -89,13 +89,13 @@ namespace MigraDoc
             /// the content is here aligned to the tabstop without the need of a tab.
             /// Adding a tab in RTF would move the content to the next (not existing) tabstop and would perhaps
             /// result in an unwanted line break.
-            /// Since Version 6.0.0 PDFsharp provides a consistent behavior through PDF and RTF generation
+            /// Since Version 6.0.0 PDFSharper provides a consistent behavior through PDF and RTF generation
             /// and all tabstop usages. With that change a tab is always needed to reach a tabstop.
             /// To achieve this, the RTF TabStopsRenderer will render an additional left aligned tabstop
             /// at position 0, if TabStops is inside a cell and contains only one tabstop, which is set to
             /// decimal alignment and a position greater than 0.
             /// Set this property to true to reactivate the old behavior without any corrections for
-            /// this special case by PDFsharp.
+            /// this special case by PDFSharper.
             /// </summary>
             public static bool DoNotUnifyTabStopHandling { get; set; } = false;
         }

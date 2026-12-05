@@ -2,23 +2,23 @@
 // See the LICENSE file in the solution root for more information.
 
 using FluentAssertions;
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
-using PdfSharp.TestHelper;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
+using PDFSharper.TestHelper;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.Rendering;
-using PdfSharp.Quality;
+using PDFSharper.Quality;
 using Xunit;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class Bullets
     {
         [Fact]
         public void Create_Bullets()
         {
-            PdfSharpCore.ResetAll();
+            PDFSharperCore.ResetAll();
 
             // Create a MigraDoc document.
             var document = CreateDocument();

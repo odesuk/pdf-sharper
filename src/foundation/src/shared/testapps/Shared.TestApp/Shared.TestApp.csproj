@@ -1,9 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net6.0;net472</TargetFrameworks>
-    <!--<TargetFramework>net6.0</TargetFramework>-->
+    <TargetFrameworks>net10.0;net472</TargetFrameworks>
+    <!--<TargetFramework>net10.0</TargetFramework>-->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
@@ -20,10 +20,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp\PdfSharp.csproj" />
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp.Charting\PdfSharp.Charting.csproj" />
-    <ProjectReference Include="..\..\..\shared\src\PdfSharp.Quality\PdfSharp.Quality.csproj" />
-    <ProjectReference Include="..\..\..\shared\src\PdfSharp.Snippets\PdfSharp.Snippets.csproj" />
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper\PDFSharper.csproj" />
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper.Charting\PDFSharper.Charting.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.Quality\PDFSharper.Quality.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets\PDFSharper.Snippets.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net6.0-windows;net472</TargetFrameworks>
+        <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
         <RootNamespace>MigraDoc.GrammarByExample_WPF</RootNamespace>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <UseWPF>true</UseWPF>
@@ -75,8 +75,8 @@
   </ItemGroup>-->
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\..\..\tools\src\PdfSharp.TestHelper-wpf\PdfSharp.TestHelper-wpf.csproj" />
-        <ProjectReference Include="..\..\..\shared\src\PdfSharp.Snippets-wpf\PdfSharp.Snippets-wpf.csproj" />
+        <ProjectReference Include="..\..\..\..\..\tools\src\PDFSharper.TestHelper-wpf\PDFSharper.TestHelper-wpf.csproj" />
+        <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets-wpf\PDFSharper.Snippets-wpf.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.DocumentObjectModel\MigraDoc.DocumentObjectModel.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.Rendering-wpf\MigraDoc.Rendering-wpf.csproj" />
     </ItemGroup>

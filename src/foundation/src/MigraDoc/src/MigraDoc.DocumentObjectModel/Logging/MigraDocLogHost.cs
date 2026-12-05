@@ -2,7 +2,7 @@
 // See the LICENSE file in the solution root for more information.
 
 using Microsoft.Extensions.Logging;
-using PdfSharp.Logging;
+using PDFSharper.Logging;
 
 namespace MigraDoc.Logging
 {

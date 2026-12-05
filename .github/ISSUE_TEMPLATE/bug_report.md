@@ -1,30 +1,40 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Create a report to help us improve PDFSharper
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-If you think there is a bug in PDFsharp then please use the IssueSubmissionTemplate to make the issue replicable.  
-https://docs.pdfsharp.net/General/Issue-Reporting.html
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-Thanks.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
 
-# Resources
+If possible, attach a minimal project or PDF file that reproduces the problem.
 
-The official project web site:  
-https://docs.pdfsharp.net/
+**Expected behavior**
+A clear and concise description of what you expected to happen.
 
-The official peer-to-peer support forum:  
-http://forum.pdfsharp.net/
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
 
-# Reporting an Issue Here
-## Expected Behavior
+**Environment (please complete the following information):**
+ - OS: [e.g. Windows 11, Ubuntu 24.04, macOS 15]
+ - .NET version: [e.g. 10.0, 8.0, .NET Framework 4.7.2]
+ - PDFSharper version: [e.g. 6.1.1]
+ - Build variant: [Core / GDI / WPF]
 
-## Actual Behavior
+**Additional context**
+Add any other context about the problem here.
 
-## Steps to Reproduce the Behavior
-We strongly recommend using the IssueSubmissionTemplate to make sure we can replicate the issue.  
-https://docs.pdfsharp.net/General/Issue-Reporting.html
+Before opening an issue, search the existing issues:
+https://github.com/odesuk/pdf-sharper/issues
+
+Project documentation:
+https://github.com/odesuk/pdf-sharper

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!--<NoBuild>true</NoBuild>
+    <IncludeBuildOutput>false</IncludeBuildOutput>-->
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\..\..\StrongnameKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <!--<NuspecFile>$(MSBuildThisFileDirectory)$(MSBuildProjectName).nuspec</NuspecFile>-->
+    <Id>Dummy-PDFSharper-WPF</Id>
+    <Description Condition=" '$(Configuration)'=='Debug' ">$(DebugBuildMessage)%0D$(Description)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\PDFSharper\src\PDFSharper-wpf\PDFSharper-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\PDFSharper\src\PDFSharper.Charting-wpf\PDFSharper.Charting-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.Quality-wpf\PDFSharper.Quality-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.Snippets-wpf\PDFSharper.Snippets-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.System\PDFSharper.System.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.WPFonts\PDFSharper.WPFonts.csproj" />
+  </ItemGroup>
+
+</Project>

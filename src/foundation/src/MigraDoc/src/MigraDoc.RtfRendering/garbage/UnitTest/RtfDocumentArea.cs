@@ -152,7 +152,7 @@ namespace MigraDoc.RtfRendering.UnitTest
       Hyperlink hp = par.AddHyperlink("myBookmark1");
       hp.AddText ("Hyperlink lokal");
 
-      hp = par.AddHyperlink("http://www.empira.de", HyperlinkType.Web);
+      hp = par.AddHyperlink("https://example.com", HyperlinkType.Web);
       hp.AddText("Hyperlink Web");
 
       hp = par.AddHyperlink("RtfHyperlinks.txt", HyperlinkType.File);

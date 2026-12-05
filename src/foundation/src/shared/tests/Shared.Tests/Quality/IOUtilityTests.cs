@@ -1,9 +1,9 @@
-// PDFsharp - A .NET library for processing PDF
+// PDFSharper - A .NET library for processing PDF
 // See the LICENSE file in the solution root for more information.
 
 using Xunit;
 using FluentAssertions;
-using PdfSharp.Quality;
+using PDFSharper.Quality;
 
 // ReSharper disable RedundantArgumentDefaultValue because this is unit test code
 // ReSharper disable UnusedVariable because this is unit test code
@@ -43,14 +43,14 @@ namespace Shared.Tests.Quality
             var root = IOUtility.GetSolutionRoot();
             root.Should().NotBeNull();
 
-            var files = Directory.GetFiles(root!, "PDFsharp.sln"); // Case-sensitive under Linux.
+            var files = Directory.GetFiles(root!, "PDFSharper.sln"); // Case-sensitive under Linux.
             files.Length.Should().Be(1);
         }
 
         [Fact]
         public void GetAssetsPath_Test()
         {
-            // The solution may not be in directory PDFsharp.
+            // The solution may not be in directory PDFSharper.
             var solutionRoot = IOUtility.GetSolutionRoot();
             if (IOUtility.IsDirectorySeparator(solutionRoot![solutionRoot.Length - 1]))
                 solutionRoot = solutionRoot.Substring(0, solutionRoot.Length - 1);

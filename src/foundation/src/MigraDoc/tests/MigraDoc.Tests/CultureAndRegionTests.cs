@@ -2,20 +2,20 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Globalization;
-using PdfSharp.TestHelper;
+using PDFSharper.TestHelper;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.DocumentObjectModel.Shapes.Charts;
 using MigraDoc.Rendering;
-using PdfSharp.Fonts;
-using PdfSharp.Quality;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Fonts;
+using PDFSharper.Quality;
+using PDFSharper.Snippets.Font;
 using Xunit;
 using System.Text.RegularExpressions;
 
 namespace MigraDoc.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class CultureAndRegionTests
     {
         [Fact]

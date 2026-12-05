@@ -11,9 +11,9 @@ using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes.Charts;
 using MigraDoc.Logging;
 using MigraDoc.RtfRendering.Resources;
-using PdfSharp.Events;
+using PDFSharper.Events;
 #if WPF
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.Rendering;
 #endif
 
@@ -164,7 +164,7 @@ namespace MigraDoc.RtfRendering
                     //break;
 
                 case Capabilities.FeatureNotAvailableAction.LogWarning:
-                    // TODO Logging. TODO Unified handling for PDFsharp and MigraDoc.
+                    // TODO Logging. TODO Unified handling for PDFSharper and MigraDoc.
                     break;
 
                 case Capabilities.FeatureNotAvailableAction.LogError:

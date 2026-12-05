@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0;net472</TargetFrameworks>
+    <TargetFrameworks>net10.0;net472</TargetFrameworks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,10 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\tools\src\PdfSharp.TestHelper\PdfSharp.TestHelper.csproj" />
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp.Charting\PdfSharp.Charting.csproj" />
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp\PdfSharp.csproj" />
-    <ProjectReference Include="..\..\..\shared\src\PdfSharp.Snippets\PdfSharp.Snippets.csproj" />
+    <ProjectReference Include="..\..\..\..\..\tools\src\PDFSharper.TestHelper\PDFSharper.TestHelper.csproj" />
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper.Charting\PDFSharper.Charting.csproj" />
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper\PDFSharper.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets\PDFSharper.Snippets.csproj" />
   </ItemGroup>
 
 </Project>

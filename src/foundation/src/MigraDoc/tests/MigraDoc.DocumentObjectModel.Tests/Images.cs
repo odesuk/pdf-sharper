@@ -1,17 +1,17 @@
 // MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp.Fonts;
-using PdfSharp.Quality;
-using PdfSharp.Snippets.Font;
-using PdfSharp.TestHelper;
+using PDFSharper.Fonts;
+using PDFSharper.Quality;
+using PDFSharper.Snippets.Font;
+using PDFSharper.TestHelper;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.Rendering;
 using Xunit;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class Images
     {
         [Fact]

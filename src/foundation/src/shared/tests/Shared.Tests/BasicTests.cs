@@ -1,15 +1,15 @@
-// PDFsharp - A .NET library for processing PDF
+// PDFSharper - A .NET library for processing PDF
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp.Drawing;
-using PdfSharp.Fonts;
-using PdfSharp.Pdf;
-using PdfSharp.Quality;
-using PdfSharp.Snippets.Font;
-using PdfSharp.TestHelper;
+using PDFSharper.Drawing;
+using PDFSharper.Fonts;
+using PDFSharper.Pdf;
+using PDFSharper.Quality;
+using PDFSharper.Snippets.Font;
+using PDFSharper.TestHelper;
 using Xunit;
 
-namespace PdfSharp.Tests
+namespace PDFSharper.Tests
 {
     public class BasicTests
     {
@@ -18,7 +18,7 @@ namespace PdfSharp.Tests
         {
             // Create a new PDF document.
             var document = new PdfDocument();
-            document.Info.Title = "Created with PDFsharp";
+            document.Info.Title = "Created with PDFSharper";
 
             // Create an empty page in this document.
             var page = document.AddPage();

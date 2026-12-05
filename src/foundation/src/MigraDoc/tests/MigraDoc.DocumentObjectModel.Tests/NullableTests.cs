@@ -7,7 +7,7 @@ using Xunit;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class NullableTests
     {
         [Fact]

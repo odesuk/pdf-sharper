@@ -154,8 +154,8 @@ namespace MigraDoc.DocumentObjectModel
             set => Values.Italic = value;
         }
 
-        // TODO Implement Strikethrough for PDFsharp and MigraDoc.
-        // THHO4STLA Implementation for Strikethrough in the forum: http://forum.pdfsharp.net/viewtopic.php?p=4636#p4636
+        // TODO Implement Strikethrough for PDFSharper and MigraDoc.
+        // THHO4STLA Implementation for Strikethrough.
         /// <summary>
         /// Gets or sets the underline property.
         /// </summary>

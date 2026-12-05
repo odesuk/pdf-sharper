@@ -10,7 +10,7 @@ namespace GdiGrammarByExample
     /// Grammar by example unit test class.
     /// </summary>
     // ReSharper disable InconsistentNaming
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class DdlGBE_Attributes_Border : DdlGbeTestBase, IClassFixture<GbeFixture>
     {
         public DdlGBE_Attributes_Border(GbeFixture fixture)

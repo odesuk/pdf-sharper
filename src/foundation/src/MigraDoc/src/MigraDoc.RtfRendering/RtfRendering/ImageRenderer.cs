@@ -6,13 +6,13 @@ using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Extensions.Logging;
 #if true || GDI || WPF
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 #endif
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.Logging;
 using MigraDoc.RtfRendering.Resources;
-using PdfSharp.Diagnostics;
+using PDFSharper.Diagnostics;
 using Image = MigraDoc.DocumentObjectModel.Shapes.Image;
 //using System.Security.Policy;
 

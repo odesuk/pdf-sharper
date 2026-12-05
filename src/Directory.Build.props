@@ -24,11 +24,11 @@
     <LangVersion>latest</LangVersion>
     <DefaultItemExcludes>*.ncrunchproject;*.DotSettings</DefaultItemExcludes>
 
-    <Product>PDFsharp</Product>
-    <Company>empira Software</Company>
-    <Copyright>© 2024 empira</Copyright>
-    <Authors>PDFsharp Team</Authors>
-    <Owners>empira Software GmbH</Owners>
+    <Product>PDFSharper</Product>
+    <Company>Tateeda</Company>
+    <Copyright>© 2026 Tateeda</Copyright>
+    <Authors>Tateeda</Authors>
+    <Owners>Tateeda</Owners>
   </PropertyGroup>
 
   <PropertyGroup>

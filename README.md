@@ -1,73 +1,98 @@
-﻿# PDFsharp & MigraDoc 6
+﻿# PDFSharper
 
-Version **6.1.1**  
-Published **2024-07-01**
+PDFSharper is Tateeda's fork of [PDFsharp 6.1.1](https://github.com/empira/PDFsharp), the MIT-licensed
+.NET library for creating and processing PDF documents. The API, behavior and build layout are kept
+aligned with upstream PDFsharp 6.1, so the fork can replace the original packages with a package swap
+and a namespace change.
 
-This is a version of the **PDFsharp** project, the main project of PDFsharp & MigraDoc 6 with updates for C# 12 and .NET 6.
+## Why this fork exists
 
-PDFsharp: Copyright (c) 2005-2024 empira Software GmbH, Troisdorf (Cologne Area), Germany
-MigraDoc: Copyright (c) 2001-2024 empira Software GmbH, Troisdorf (Cologne Area), Germany
-Published Open Source under the [MIT License](https://docs.pdfsharp.net/LICENSE.html)
+The fork gives Tateeda a copy it can version, patch and ship independently of the upstream release
+cadence. It targets .NET 10 instead of the upstream .NET 6, and it fixes the `netstandard2.0`
+build for current SDKs (C# 14 changed overload resolution for `Span<T>.Reverse()`, which broke the
+upstream source). Further changes are tracked in the commit history.
 
-For more information see [docs.pdfsharp.net](https://docs.pdfsharp.net/)
+## What is renamed
 
-## Read this FIRST
+| Upstream | PDFSharper |
+| --- | --- |
+| `PdfSharp` namespace and assembly | `PDFSharper` |
+| `PDFsharp` NuGet package | `PDFSharper` |
+| `PDFsharp-MigraDoc` NuGet package | `PDFSharper-MigraDoc` |
+| `PDFsharp-GDI` / `PDFsharp-WPF` packages | `PDFSharper-GDI` / `PDFSharper-WPF` |
 
-Project documentation can be found on our DOCS site: <https://docs.pdfsharp.net>.
+MigraDoc keeps its own name. It is still built from this repository and now depends on `PDFSharper`
+instead of `PDFsharp`.
 
-Note: PowerShell 7 is required to execute the PowerShell scripts that come with PDFsharp.
+## Install
 
-### Download assets first
-
-Assets like bitmaps, fonts, or PDF files are not part of the repository anymore.
-You must download them before compiling the solution for the first time.
-Use `download-assets.ps1` in the `dev` folder to create `assets` folder required for some unit tests and needed by some projects.
-
-Execute 
-```ps
-.\dev\download-assets.ps1
+```
+dotnet add package PDFSharper
 ```
 
-### Build the solution
+For MigraDoc document generation:
 
-`dotnet build` should build the solution without any warnings or errors.
+```
+dotnet add package PDFSharper-MigraDoc
+```
 
-* You need the latest .NET SDK version installed
-* Please note that you need a git repository with at least one commit in order to build the PDFsharp solution.  
-  Without a git repo with at least one commit, you will get an error message from `GitVersion.MsBuild` while building the solution.
-  You can set a tag to define a valid version, e.g.: `git tag v6.1.0` to make it build with a specific version number. Without tag, version 0.1.0 will be used.
+The assembly and namespace are `PDFSharper`.
 
-### Central package management
+## Getting started
 
-The solution uses central package management.
-Version numbers for all referenced packages are stored in file `Directory.Packages.props` in the `src` folder.
-When adding new packages, add the required version here.
+The API is identical to PDFsharp 6.1. Replace the using directive and keep your code:
 
-## Authors
+```csharp
+using PDFSharper.Drawing;
+using PDFSharper.Pdf;
 
-PDFsharp and MigraDoc was mainly written by the following software developers.
-With support of a lot of community developers who found issues and fixed bugs.
+var document = new PdfDocument();
+var page = document.AddPage();
+using var gfx = XGraphics.FromPdfPage(page);
+var font = new XFont("Verdana", 20, XFontStyleEx.Bold);
+gfx.DrawString("Hello from PDFSharper", font, XBrushes.Black,
+    new XRect(0, 0, page.Width, page.Height), XStringFormats.Center);
+document.Save("HelloWorld.pdf");
+```
 
-### Original PDFsharp developers
+## Migrating from PDFsharp
 
-Stefan Lange  
-Niklas Schneider  
-David Stephensen
+1. Replace the package reference `PDFsharp` with `PDFSharper` (and `PDFsharp-MigraDoc` with
+   `PDFSharper-MigraDoc`).
+2. Replace `using PdfSharp...` with `using PDFSharper...`.
+3. Rebuild. Public type names and signatures are unchanged apart from the product prefix
+   (`PdfSharpException` is now `PDFSharperException`, and so on).
 
-### Original MigraDoc developers
+## Building from source
 
-Klaus Potzesny  
-Niklas Schneider  
-Stefan Lange
+PowerShell 7 is required for the scripts. The upstream test assets (fonts, bitmaps) are not stored in
+the repository; download them once before building the full solution:
 
-### Current PDFsharp and MigraDoc developers
+```ps
+.\dev\download-assets.ps1
+dotnet build PDFSharper.sln
+```
 
-Stefan Lange  
-Thomas Hövel  
-Martin Ossendorf  
-Andreas Seifert
+The build uses [GitVersion](https://gitversion.net/) and needs a git repository with at least one
+commit. Tags use the `v` prefix (`v6.1.1`).
 
-## Libraries used by PDFsharp
+The package icons are fork-owned artwork stored in `branding/icons`. They are generated by
+`.\dev\generate-icons.ps1` when the branding changes, and are part of the repository so packaging
+never depends on the asset CDN.
 
-The Core build of PDFsharp uses BigGustave to read PNG images. BigGustave was released into the public domain and does not restrict the MIT license used by PDFsharp.  
-Link to project repository: https://github.com/EliotJones/BigGustave
+## Compatibility
+
+- Core build: `net10.0` and `netstandard2.0`, platform independent.
+- GDI build: `net10.0-windows` and `net472`, Windows only.
+- WPF build: `net10.0-windows` and `net472`, Windows only.
+- API surface is kept aligned with PDFsharp 6.1.1.
+
+The fork targets .NET 10 (current LTS) instead of the upstream .NET 6 target. Applications on older
+runtimes still resolve the `netstandard2.0` asset, which is the same code path PDFsharp used for
+.NET Framework.
+
+## License
+
+MIT. PDFSharper is a fork of [PDFsharp](https://github.com/empira/PDFsharp), copyright
+(c) 2001-2024 empira Software GmbH, and retains the original MIT notice. See `LICENSE`.
+

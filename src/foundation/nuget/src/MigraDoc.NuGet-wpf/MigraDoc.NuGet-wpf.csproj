@@ -1,9 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0-windows;net472</TargetFrameworks>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <NoBuild>true</NoBuild>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\..\..\..\StrongnameKey.snk</AssemblyOriginatorKeyFile>
@@ -13,8 +12,8 @@
     <IsPackable>true</IsPackable>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <NuspecFile>$(MSBuildThisFileDirectory)$(MSBuildProjectName).nuspec</NuspecFile>
-    <NuGetId>PDFsharp-MigraDoc-WPF</NuGetId>
-    <NuGetTitle>PDFsharp plus MigraDoc for Windows WPF apps</NuGetTitle>
+    <NuGetId>PDFSharper-MigraDoc-WPF</NuGetId>
+    <NuGetTitle>PDFSharper plus MigraDoc for Windows WPF apps</NuGetTitle>
     <NuGetDescription Condition=" '$(Configuration)'=='Debug' ">$(DebugBuildMessage)%0D$(NuGetDescription)</NuGetDescription>
     <NuGetSummary>Creating Documents on the Fly.</NuGetSummary>
     <NuGetTags>$(NuGetTags_MigraDoc)</NuGetTags>
@@ -24,12 +23,12 @@
     <ProjectReference Include="..\..\..\src\MigraDoc\src\MigraDoc.DocumentObjectModel\MigraDoc.DocumentObjectModel.csproj" />
     <ProjectReference Include="..\..\..\src\MigraDoc\src\MigraDoc.Rendering-wpf\MigraDoc.Rendering-wpf.csproj" />
     <ProjectReference Include="..\..\..\src\MigraDoc\src\MigraDoc.RtfRendering-wpf\MigraDoc.RtfRendering-wpf.csproj" />
-    <ProjectReference Include="..\..\..\src\PDFsharp\src\PdfSharp-wpf\PdfSharp-wpf.csproj" />
-    <ProjectReference Include="..\..\..\src\PDFsharp\src\PdfSharp.Charting-wpf\PdfSharp.Charting-wpf.csproj" />
-    <ProjectReference Include="..\..\..\src\shared\src\PdfSharp.Quality-wpf\PdfSharp.Quality-wpf.csproj" />
-    <ProjectReference Include="..\..\..\src\shared\src\PdfSharp.Snippets-wpf\PdfSharp.Snippets-wpf.csproj" />
-    <ProjectReference Include="..\..\..\src\shared\src\PdfSharp.System\PdfSharp.System.csproj" />
-    <ProjectReference Include="..\..\..\src\shared\src\PdfSharp.WPFonts\PdfSharp.WPFonts.csproj" />
+    <ProjectReference Include="..\..\..\src\PDFSharper\src\PDFSharper-wpf\PDFSharper-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\PDFSharper\src\PDFSharper.Charting-wpf\PDFSharper.Charting-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.Quality-wpf\PDFSharper.Quality-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.Snippets-wpf\PDFSharper.Snippets-wpf.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.System\PDFSharper.System.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.WPFonts\PDFSharper.WPFonts.csproj" />
   </ItemGroup>
 
 </Project>

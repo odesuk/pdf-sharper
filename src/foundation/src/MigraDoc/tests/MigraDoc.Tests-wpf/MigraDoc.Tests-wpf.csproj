@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net6.0-windows;net472</TargetFrameworks>
+        <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
 	    <UseWPF>true</UseWPF>
     </PropertyGroup>
@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Compile Include="..\..\..\..\..\foundation\src\shared\src\PdfSharp.System\System\CompilerServices.cs" Link="CompilerServices.cs" />
+        <Compile Include="..\..\..\..\..\foundation\src\shared\src\PDFSharper.System\System\CompilerServices.cs" Link="CompilerServices.cs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -40,11 +40,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\..\..\tools\src\PdfSharp.TestHelper-wpf\PdfSharp.TestHelper-wpf.csproj" />
-        <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp-wpf\PdfSharp-wpf.csproj" />
-        <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp.Charting-wpf\PdfSharp.Charting-wpf.csproj" />
-        <ProjectReference Include="..\..\..\shared\src\PdfSharp.Snippets-wpf\PdfSharp.Snippets-wpf.csproj" />
-        <ProjectReference Include="..\..\..\shared\src\PdfSharp.Testing-wpf\PdfSharp.Testing-wpf.csproj" />
+        <ProjectReference Include="..\..\..\..\..\tools\src\PDFSharper.TestHelper-wpf\PDFSharper.TestHelper-wpf.csproj" />
+        <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper-wpf\PDFSharper-wpf.csproj" />
+        <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper.Charting-wpf\PDFSharper.Charting-wpf.csproj" />
+        <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets-wpf\PDFSharper.Snippets-wpf.csproj" />
+        <ProjectReference Include="..\..\..\shared\src\PDFSharper.Testing-wpf\PDFSharper.Testing-wpf.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.DocumentObjectModel\MigraDoc.DocumentObjectModel.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.Rendering-wpf\MigraDoc.Rendering-wpf.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.RtfRendering-wpf\MigraDoc.RtfRendering-wpf.csproj" />

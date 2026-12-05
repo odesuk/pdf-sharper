@@ -2,7 +2,7 @@
 // See the LICENSE file in the solution root for more information.
 
 using MigraDoc.DocumentObjectModel;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering
 {

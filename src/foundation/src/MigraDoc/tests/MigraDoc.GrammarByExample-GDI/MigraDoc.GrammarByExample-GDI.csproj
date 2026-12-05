@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net6.0-windows;net472</TargetFrameworks>
+        <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
         <RootNamespace>MigraDoc.GrammarByExample_GDI</RootNamespace>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <UseWindowsForms>true</UseWindowsForms>
@@ -74,8 +74,8 @@
   </ItemGroup>-->
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\..\..\tools\src\PdfSharp.TestHelper-gdi\PdfSharp.TestHelper-gdi.csproj" />
-        <ProjectReference Include="..\..\..\shared\src\PdfSharp.Snippets-gdi\PdfSharp.Snippets-gdi.csproj" />
+        <ProjectReference Include="..\..\..\..\..\tools\src\PDFSharper.TestHelper-gdi\PDFSharper.TestHelper-gdi.csproj" />
+        <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets-gdi\PDFSharper.Snippets-gdi.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.DocumentObjectModel\MigraDoc.DocumentObjectModel.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.Rendering-gdi\MigraDoc.Rendering-gdi.csproj" />
     </ItemGroup>

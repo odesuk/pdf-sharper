@@ -1,14 +1,14 @@
-﻿// PDFsharp - A .NET library for processing PDF
+﻿// PDFSharper - A .NET library for processing PDF
 // See the LICENSE file in the solution root for more information.
 
 using System.Reflection;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
-using PdfSharp.Drawing;
-using PdfSharp.Logging;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
-using PdfSharp.Quality;
+using PDFSharper.Drawing;
+using PDFSharper.Logging;
+using PDFSharper.Pdf;
+using PDFSharper.Pdf.IO;
+using PDFSharper.Quality;
 
 namespace Shared.TestApp
 {
@@ -24,7 +24,7 @@ namespace Shared.TestApp
                     //.AddFilter("System", LogLevel.Warning)
                     //.AddFilter("LoggingConsoleApp.Program", LogLevel.Debug)
                     .AddFilter("", LogLevel.Debug)
-                    //.AddFilter("PDFsharp", LogLevel.Critical)
+                    //.AddFilter("PDFSharper", LogLevel.Critical)
                     .AddConsole();
             });
 

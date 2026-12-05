@@ -3,17 +3,17 @@
 
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.Rendering;
-using PdfSharp.Fonts;
-using PdfSharp.Quality;
-using PdfSharp.TestHelper;
+using PDFSharper.Fonts;
+using PDFSharper.Quality;
+using PDFSharper.TestHelper;
 using Xunit;
 #if CORE
-using PdfSharp.Snippets.Font;
+using PDFSharper.Snippets.Font;
 #endif
 
 namespace MigraDoc.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class MultipleFooters
     {
         [Fact]

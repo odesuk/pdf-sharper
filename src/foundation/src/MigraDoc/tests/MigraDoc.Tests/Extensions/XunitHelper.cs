@@ -18,7 +18,7 @@ namespace Xunit
         /// <returns>True if slow tests should be skipped.</returns>
         public static bool SkipSlowTests()
         {
-            var env = Environment.GetEnvironmentVariable("PDFsharpTests");
+            var env = Environment.GetEnvironmentVariable("PDFSharperTests");
             return String.IsNullOrEmpty(env);
         }
 

@@ -1,12 +1,12 @@
 ﻿// MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
-using PdfSharp.TestHelper;
-using PdfSharp.Quality;
+using PDFSharper.Pdf;
+using PDFSharper.Pdf.IO;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
+using PDFSharper.TestHelper;
+using PDFSharper.Quality;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.Rendering;
@@ -15,7 +15,7 @@ using FluentAssertions;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class ParagraphTests
     {
         [Fact]
@@ -218,7 +218,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
         [Fact]
         public void Test_Trailing_Objects_Border_Paragraph_PageBreak()
         {
-            PdfSharpCore.ResetAll();
+            PDFSharperCore.ResetAll();
             var trailingObjects = new Dictionary<DocumentObject, string>
             {
                 { new Text(" "), "Text with one space only" },

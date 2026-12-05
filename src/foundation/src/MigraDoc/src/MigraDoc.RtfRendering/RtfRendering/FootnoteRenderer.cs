@@ -3,7 +3,7 @@
 
 using System.Diagnostics;
 using MigraDoc.DocumentObjectModel;
-using PdfSharp.Diagnostics;
+using PDFSharper.Diagnostics;
 
 namespace MigraDoc.RtfRendering
 {

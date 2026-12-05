@@ -1,11 +1,11 @@
 ﻿// MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp;
-using PdfSharp.Fonts;
-using PdfSharp.Pdf;
-using PdfSharp.Quality;
-using PdfSharp.Snippets.Font;
+using PDFSharper;
+using PDFSharper.Fonts;
+using PDFSharper.Pdf;
+using PDFSharper.Quality;
+using PDFSharper.Snippets.Font;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.DocumentObjectModel.Shapes;
@@ -21,7 +21,7 @@ namespace HelloWorld
     {
         static void Main()
         {
-            if (PdfSharp.Capabilities.Build.IsCoreBuild)
+            if (PDFSharper.Capabilities.Build.IsCoreBuild)
                 GlobalFontSettings.FontResolver = new FailsafeFontResolver();
 
             // Create a MigraDoc document.

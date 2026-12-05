@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using GdiGrammarByExample;
-using PdfSharp.TestHelper;
+using PDFSharper.TestHelper;
 
 namespace MigraDoc.GrammarByExample
 {

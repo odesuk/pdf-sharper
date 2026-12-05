@@ -11,7 +11,7 @@ using static MigraDoc.DocumentObjectModel.Border;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class ConsistenceTests
     {
         public Type[] GetAllDocumentObjectTypes()

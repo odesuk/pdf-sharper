@@ -3,7 +3,7 @@
 
 using MigraDoc.DocumentObjectModel.Internals;
 using Microsoft.Extensions.Logging;
-using PdfSharp.Logging;
+using PDFSharper.Logging;
 using FLOAT = System.Single;
 
 namespace MigraDoc.DocumentObjectModel
@@ -109,7 +109,7 @@ namespace MigraDoc.DocumentObjectModel
 
         void InitCmykFromRgb()
         {
-            // Similar formula as in PDFsharp.
+            // Similar formula as in PDFSharper.
             _isCmyk = false;
             int c = 255 - (int)R;
             int m = 255 - (int)G;
@@ -130,7 +130,7 @@ namespace MigraDoc.DocumentObjectModel
 
         void InitRgbFromCmyk()
         {
-            // Similar formula as in PDFsharp.
+            // Similar formula as in PDFSharper.
             _isCmyk = true;
             float black = _k * 2.55f + 0.5f;
             float factor = (255f - black) / 100f;

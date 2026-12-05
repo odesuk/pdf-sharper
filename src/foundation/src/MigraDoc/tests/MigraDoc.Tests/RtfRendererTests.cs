@@ -1,10 +1,10 @@
-﻿// MigraDoc - Creating Documents on the Fly
+// MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
 using System.Text;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using PdfSharp.Quality;
+using PDFSharper.Quality;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.Rendering;
@@ -13,19 +13,19 @@ using MigraDoc.Tests.Helper;
 using Xunit;
 using FluentAssertions;
 #if CORE
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
 #endif
 #if WPF
 using System.IO;
 #endif
 #if !NET6_0_OR_GREATER
-using PdfSharp.TestHelper;
+using PDFSharper.TestHelper;
 #endif
 
 namespace MigraDoc.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class RtfRendererTests
     {
         [Fact]
@@ -447,7 +447,7 @@ namespace MigraDoc.Tests
             pdfRenderer.RenderDocument();
             pdfRenderer.Save(pdfFilename);
 
-            // Check if additional tabStops to achieve a consistent behavior in PDFsharp are correctly added not added for single decimal tabstops in RTF tables,
+            // Check if additional tabStops to achieve a consistent behavior in PDFSharper are correctly added not added for single decimal tabstops in RTF tables,
             // according to the DoNotUnifyTabStopHandling backward compatibility capability setting.
             var rtf = File.ReadAllText(rtfFilename);
 
@@ -566,9 +566,9 @@ namespace MigraDoc.Tests
 
             var sect = document.AddSection();
 
-            sect.AddImage(IOUtility.GetAssetsPath(@"PDFsharp\images\samples\bmp\Color4A.bmp")!); // Fails: Cannot load resources.
-            //sect.AddImage(IOUtility.GetAssetsPath(@"\PDFsharp\images\samples\png\color8A.png")!); // OK
-            //sect.AddImage(IOUtility.GetAssetsPath(@"\PDFsharp\images\samples\jpeg\color8A.jpg")!); // OK
+            sect.AddImage(IOUtility.GetAssetsPath(@"pdfsharp\images\samples\bmp\Color4A.bmp")!); // Fails: Cannot load resources.
+            //sect.AddImage(IOUtility.GetAssetsPath(@"\pdfsharp\images\samples\png\color8A.png")!); // OK
+            //sect.AddImage(IOUtility.GetAssetsPath(@"\pdfsharp\images\samples\jpeg\color8A.jpg")!); // OK
 
             // Create a renderer for the MigraDoc document.
             var rtfRenderer = new RtfDocumentRenderer();
@@ -711,7 +711,7 @@ VeP/8gP+s//MzMQAAAAASUVORK5CYII=
 
             var sect = document.AddSection();
 
-            var imagePath = IOUtility.GetAssetsPath(@"PDFsharp\images\samples\" + assetName)!;
+            var imagePath = IOUtility.GetAssetsPath(@"pdfsharp\images\samples\" + assetName)!;
 
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
                 imagePath = imagePath.Replace('\\', '/');

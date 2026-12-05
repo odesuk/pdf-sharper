@@ -1,0 +1,434 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>library</OutputType>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>PDFSharper</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <DefineConstants>WPF</DefineConstants>
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\..\..\..\StrongnameKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
+    <WarningLevel>0</WarningLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net472|AnyCPU'">
+    <WarningLevel>0</WarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\shared\src\PDFSharper.System\System\CompilerServices.cs" Link="root\CompilerServices.cs" />
+    <Compile Include="..\PDFSharper\!internal\Configuration.cs" Link="!internal\Configuration.cs" />
+    <Compile Include="..\PDFSharper\!internal\Directives.cs" Link="!internal\Directives.cs" />
+    <Compile Include="..\PDFSharper\!internal\TargetContext.cs" Link="!internal\TargetContext.cs" />
+    <Compile Include="..\PDFSharper\Diagnostics\PDFSharperCore.cs" Link="Diagnostics\PDFSharperCore.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\BarCode.cs" Link="Drawing.BarCodes\BarCode.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\BarCodeRenderInfo.cs" Link="Drawing.BarCodes\BarCodeRenderInfo.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\BcgSR.cs" Link="Drawing.BarCodes\BcgSR.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\Code2of5Interleaved.cs" Link="Drawing.BarCodes\Code2of5Interleaved.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\Code3of9Standard.cs" Link="Drawing.BarCodes\Code3of9Standard.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\CodeBase.cs" Link="Drawing.BarCodes\CodeBase.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\CodeDataMatrix.cs" Link="Drawing.BarCodes\CodeDataMatrix.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\CodeOmr.cs" Link="Drawing.BarCodes\CodeOmr.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\DataMatrixImage.cs" Link="Drawing.BarCodes\DataMatrixImage.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\enums\AnchorType.cs" Link="Drawing.BarCodes\enums\AnchorType.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\enums\CodeDirection.cs" Link="Drawing.BarCodes\enums\CodeDirection.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\enums\CodeType.cs" Link="Drawing.BarCodes\enums\CodeType.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\enums\DataMatrixEncoding.cs" Link="Drawing.BarCodes\enums\DataMatrixEncoding.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\enums\MarkDistance.cs" Link="Drawing.BarCodes\enums\MarkDistance.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\enums\TextLocation.cs" Link="Drawing.BarCodes\enums\TextLocation.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\MatrixCode.cs" Link="Drawing.BarCodes\MatrixCode.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\OmrData.cs" Link="Drawing.BarCodes\OmrData.cs" />
+    <Compile Include="..\PDFSharper\Drawing.BarCodes\ThickThinBarcodeRenderer.cs" Link="Drawing.BarCodes\ThickThinBarcodeRenderer.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Internal\IImageImporter.cs" Link="Drawing.Internal\IImageImporter.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Internal\ImageImporter.cs" Link="Drawing.Internal\ImageImporter.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Internal\ImageImporterBmp.cs" Link="Drawing.Internal\ImageImporterBmp.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Internal\ImageImporterJpeg.cs" Link="Drawing.Internal\ImageImporterJpeg.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Internal\ImageImporterPng.cs" Link="Drawing.Internal\ImageImporterPng.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Internal\ImageImporterRoot.cs" Link="Drawing.Internal\ImageImporterRoot.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Layout\enums\XParagraphAlignment.cs" Link="Drawing.Layout\enums\XParagraphAlignment.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Layout\XTextFormatter.cs" Link="Drawing.Layout\XTextFormatter.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Pdf\enums\DirtyFlags.cs" Link="Drawing.Pdf\enums\DirtyFlags.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Pdf\enums\StreamMode.cs" Link="Drawing.Pdf\enums\StreamMode.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Pdf\PdfGraphicsState.cs" Link="Drawing.Pdf\PdfGraphicsState.cs" />
+    <Compile Include="..\PDFSharper\Drawing.Pdf\XGraphicsPdfRenderer.cs" Link="Drawing.Pdf\XGraphicsPdfRenderer.cs" />
+    <Compile Include="..\PDFSharper\Drawing\CoreGraphicsPath.cs" Link="Drawing\CoreGraphicsPath.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\PathStart.cs" Link="Drawing\enums\PathStart.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XColorSpace.cs" Link="Drawing\enums\XColorSpace.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XCombineMode.cs" Link="Drawing\enums\XCombineMode.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XDashStyle.cs" Link="Drawing\enums\XDashStyle.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XFillMode.cs" Link="Drawing\enums\XFillMode.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XFontStyleEx.cs" Link="Drawing\enums\XFontStyleEx.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XGraphicRenderTarget.cs" Link="Drawing\enums\XGraphicRenderTarget.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XGraphicsPathItemType.cs" Link="Drawing\enums\XGraphicsPathItemType.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XGraphicsPdfPageOptions.cs" Link="Drawing\enums\XGraphicsPdfPageOptions.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XGraphicsUnit.cs" Link="Drawing\enums\XGraphicsUnit.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XKnownColor.cs" Link="Drawing\enums\XKnownColor.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XLineAlignment.cs" Link="Drawing\enums\XLineAlignment.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XLinearGradientMode.cs" Link="Drawing\enums\XLinearGradientMode.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XLineCap.cs" Link="Drawing\enums\XLineCap.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XLineJoin.cs" Link="Drawing\enums\XLineJoin.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XMatrixOrder.cs" Link="Drawing\enums\XMatrixOrder.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XPageDirection.cs" Link="Drawing\enums\XPageDirection.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XSmoothingMode.cs" Link="Drawing\enums\XSmoothingMode.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XStringAlignment.cs" Link="Drawing\enums\XStringAlignment.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XStyleSimulations.cs" Link="Drawing\enums\XStyleSimulations.cs" />
+    <Compile Include="..\PDFSharper\Drawing\enums\XSweepDirection.cs" Link="Drawing\enums\XSweepDirection.cs" />
+    <Compile Include="..\PDFSharper\Drawing\GeometryHelper.cs" Link="Drawing\GeometryHelper.cs" />
+    <Compile Include="..\PDFSharper\Drawing\GraphicsStateStack.cs" Link="Drawing\GraphicsStateStack.cs" />
+    <Compile Include="..\PDFSharper\Drawing\ImageHelper.cs" Link="Drawing\ImageHelper.cs" />
+    <Compile Include="..\PDFSharper\Drawing\InternalGraphicsState.cs" Link="Drawing\InternalGraphicsState.cs" />
+    <Compile Include="..\PDFSharper\Drawing\IXGraphicsRenderer.cs" Link="Drawing\IXGraphicsRenderer.cs" />
+    <Compile Include="..\PDFSharper\Drawing\PdfFontOptions.cs" Link="Drawing\PdfFontOptions.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XBitmapDecoder.cs" Link="Drawing\XBitmapDecoder.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XBitmapEncoder.cs" Link="Drawing\XBitmapEncoder.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XBitmapImage.cs" Link="Drawing\XBitmapImage.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XBitmapSource.cs" Link="Drawing\XBitmapSource.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XBrush.cs" Link="Drawing\XBrush.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XBrushes.cs" Link="Drawing\XBrushes.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XColor.cs" Link="Drawing\XColor.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XColorResourceManager.cs" Link="Drawing\XColorResourceManager.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XColors.cs" Link="Drawing\XColors.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XConvert.cs" Link="Drawing\XConvert.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFont.cs" Link="Drawing\XFont.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontFamily.cs" Link="Drawing\XFontFamily.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontMetrics.cs" Link="Drawing\XFontMetrics.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontSource.cs" Link="Drawing\XFontSource.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontStretch.cs" Link="Drawing\XFontStretch.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontStretches.cs" Link="Drawing\XFontStretches.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontStyle.cs" Link="Drawing\XFontStyle.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontStyles.cs" Link="Drawing\XFontStyles.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontWeight.cs" Link="Drawing\XFontWeight.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XFontWeights.cs" Link="Drawing\XFontWeights.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XForm.cs" Link="Drawing\XForm.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGlyphTypeface.cs" Link="Drawing\XGlyphTypeface.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGradientBrush.cs" Link="Drawing\XGradientBrush.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGraphics.cs" Link="Drawing\XGraphics.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGraphicsContainer.cs" Link="Drawing\XGraphicsContainer.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGraphicsPath.cs" Link="Drawing\XGraphicsPath.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGraphicsPathInternals.cs" Link="Drawing\XGraphicsPathInternals.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGraphicsPathItem.cs" Link="Drawing\XGraphicsPathItem.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XGraphicsState.cs" Link="Drawing\XGraphicsState.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XImage.cs" Link="Drawing\XImage.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XImageFormat.cs" Link="Drawing\XImageFormat.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XKnownColorTable.cs" Link="Drawing\XKnownColorTable.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XLinearGradientBrush.cs" Link="Drawing\XLinearGradientBrush.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XMatrix.cs" Link="Drawing\XMatrix.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XPdfForm.cs" Link="Drawing\XPdfForm.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XPen.cs" Link="Drawing\XPen.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XPens.cs" Link="Drawing\XPens.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XPoint.cs" Link="Drawing\XPoint.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XPrivateFontCollection.cs" Link="Drawing\XPrivateFontCollection.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XRadialGradientBrush.cs" Link="Drawing\XRadialGradientBrush.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XRect.cs" Link="Drawing\XRect.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XSize.cs" Link="Drawing\XSize.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XSolidBrush.cs" Link="Drawing\XSolidBrush.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XStringFormat.cs" Link="Drawing\XStringFormat.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XStringFormats.cs" Link="Drawing\XStringFormats.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XTypeface.cs" Link="Drawing\XTypeface.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XUnit.cs" Link="Drawing\XUnit.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XUnitPt.cs" Link="Drawing\XUnitPt.cs" />
+    <Compile Include="..\PDFSharper\Drawing\XVector.cs" Link="Drawing\XVector.cs" />
+    <Compile Include="..\PDFSharper\Events\DocumentEvents.cs" Link="Events\DocumentEvents.cs" />
+    <Compile Include="..\PDFSharper\Events\PDFSharperEventArgs.cs" Link="Events\PDFSharperEventArgs.cs" />
+    <Compile Include="..\PDFSharper\Events\RenderEvents.cs" Link="Events\RenderEvents.cs" />
+    <Compile Include="..\PDFSharper\Fonts.Internal\FontResolvingOptions.cs" Link="Fonts.Internal\FontResolvingOptions.cs" />
+    <Compile Include="..\PDFSharper\Fonts.Internal\FontHelper.cs" Link="Fonts.Internal\FontHelper.cs" />
+    <Compile Include="..\PDFSharper\Fonts.Internal\UnicodeHelper.cs" Link="Fonts.Internal\UnicodeHelper.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\enums\FontTechnology.cs" Link="Fonts.OpenType\enums\FontTechnology.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\enums\TableTagNames.cs" Link="Fonts.OpenType\enums\TableTagNames.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\CharacterMap.cs" Link="Fonts.OpenType\CharacterMap.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\FontDescriptor.cs" Link="Fonts.OpenType\FontDescriptor.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\GenericFontTable.cs" Link="Fonts.OpenType\GenericFontTable.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\GlyphDataTable.cs" Link="Fonts.OpenType\GlyphDataTable.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\GlyphTypefaceCache.cs" Link="Fonts.OpenType\GlyphTypefaceCache.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\IndexToLocationTable.cs" Link="Fonts.OpenType\IndexToLocationTable.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\IRefFontTable.cs" Link="Fonts.OpenType\IRefFontTable.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\OpenTypeDescriptor.cs" Link="Fonts.OpenType\OpenTypeDescriptor.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\OpenTypeFontFace.cs" Link="Fonts.OpenType\OpenTypeFontFace.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\OpenTypeFontFaceCache.cs" Link="Fonts.OpenType\OpenTypeFontFaceCache.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\OpenTypeFontTable.cs" Link="Fonts.OpenType\OpenTypeFontTable.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\OpenTypeFontTables.cs" Link="Fonts.OpenType\OpenTypeFontTables.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\OpenTypeFontWriter.cs" Link="Fonts.OpenType\OpenTypeFontWriter.cs" />
+    <Compile Include="..\PDFSharper\Fonts.OpenType\TableDirectoryEntry.cs" Link="Fonts.OpenType\TableDirectoryEntry.cs" />
+    <Compile Include="..\PDFSharper\Fonts\AdobeGlyphList20.cs" Link="Fonts\AdobeGlyphList20.cs" />
+    <Compile Include="..\PDFSharper\Fonts\AdobeGlyphListForNewFonts.cs" Link="Fonts\AdobeGlyphListForNewFonts.cs" />
+    <Compile Include="..\PDFSharper\Fonts\CMapInfo.cs" Link="Fonts\CMapInfo.cs" />
+    <Compile Include="..\PDFSharper\Fonts\CodePointGlyphIndexPair.cs" Link="Fonts\CodePointGlyphIndexPair.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontDescriptorCache.cs" Link="Fonts\FontDescriptorCache.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontFactory.cs" Link="Fonts\FontFactory.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontFactoryCaches.cs" Link="Fonts\FontFactoryCaches.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontFamilyCache.cs" Link="Fonts\FontFamilyCache.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontFamilyInternal.cs" Link="Fonts\FontFamilyInternal.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontResolverInfo.cs" Link="Fonts\FontResolverInfo.cs" />
+    <Compile Include="..\PDFSharper\Fonts\FontWriter.cs" Link="Fonts\FontWriter.cs" />
+    <Compile Include="..\PDFSharper\Fonts\GlobalFontSettings.cs" Link="Fonts\GlobalFontSettings.cs" />
+    <Compile Include="..\PDFSharper\Fonts\GlyphHelper.cs" Link="Fonts\GlyphHelper.cs" />
+    <Compile Include="..\PDFSharper\Fonts\IFontResolver.cs" Link="Fonts\IFontResolver.cs" />
+    <Compile Include="..\PDFSharper\Fonts\PlatformFontResolver.cs" Link="Fonts\PlatformFontResolver.cs" />
+    <Compile Include="..\PDFSharper\Fonts\PlatformFontResolverInfo.cs" Link="Fonts\PlatformFontResolverInfo.cs" />
+    <Compile Include="..\PDFSharper\Internal\Calc.cs" Link="Internal\Calc.cs" />
+    <Compile Include="..\PDFSharper\Internal\ColorHelper.cs" Link="Internal\ColorHelper.cs" />
+    <Compile Include="..\PDFSharper\Internal\Diagnostics.cs" Link="Internal\Diagnostics.cs" />
+    <Compile Include="..\PDFSharper\Internal\DiagnosticsHelper.cs" Link="Internal\DiagnosticsHelper.cs" />
+    <Compile Include="..\PDFSharper\Internal\DotNetHelper.cs" Link="Internal\DotNetHelper.cs" />
+    <Compile Include="..\PDFSharper\Internal\DoubleUtil.cs" Link="Internal\DoubleUtil.cs" />
+    <Compile Include="..\PDFSharper\Internal\ErrorHelpers.cs" Link="Internal\ErrorHelpers.cs" />
+    <Compile Include="..\PDFSharper\Internal\Globals.cs" Link="Internal\Globals.cs" />
+    <Compile Include="..\PDFSharper\Internal\PdfLock.cs" Link="Internal\PdfLock.cs" />
+    <Compile Include="..\PDFSharper\Internal\NativeMethods.cs" Link="Internal\NativeMethods.cs" />
+    <Compile Include="..\PDFSharper\Internal\SuppressExceptions.cs" Link="Internal\SuppressExceptions.cs" />
+    <Compile Include="..\PDFSharper\Internal\TokenizerHelper.cs" Link="Internal\TokenizerHelper.cs" />
+    <Compile Include="..\PDFSharper\Logging\LogMessages.cs" Link="Logging\LogMessages.cs" />
+    <Compile Include="..\PDFSharper\Logging\PDFSharperLogHost.cs" Link="PDFSharperLogHost.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\enums\PdfAcroFieldFlags.cs" Link="Pdf.AcroForms\enums\PdfAcroFieldFlags.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfAcroField.cs" Link="Pdf.AcroForms\PdfAcroField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfAcroForm.cs" Link="Pdf.AcroForms\PdfAcroForm.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfButtonField.cs" Link="Pdf.AcroForms\PdfButtonField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfCheckBoxField.cs" Link="Pdf.AcroForms\PdfCheckBoxField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfChoiceField.cs" Link="Pdf.AcroForms\PdfChoiceField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfComboBoxField.cs" Link="Pdf.AcroForms\PdfComboBoxField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfGenericField.cs" Link="Pdf.AcroForms\PdfGenericField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfListBoxField.cs" Link="Pdf.AcroForms\PdfListBoxField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfPushButtonField.cs" Link="Pdf.AcroForms\PdfPushButtonField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfRadioButtonField.cs" Link="Pdf.AcroForms\PdfRadioButtonField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfSignatureField.cs" Link="Pdf.AcroForms\PdfSignatureField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.AcroForms\PdfTextField.cs" Link="Pdf.AcroForms\PdfTextField.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Actions\enums\PdfNamedActionNames.cs" Link="Pdf.Actions\enums\PdfNamedActionNames.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Actions\PdfAction.cs" Link="Pdf.Actions\PdfAction.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Actions\PdfEmbeddedGoToAction.cs" Link="Pdf.Actions\PdfEmbeddedGoToAction.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Actions\PdfGoToAction.cs" Link="Pdf.Actions\PdfGoToAction.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Actions\PdfRemoteGoToAction.cs" Link="Pdf.Actions\PdfRemoteGoToAction.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\IContentStream.cs" Link="Pdf.Advanced\IContentStream.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfCatalog.cs" Link="Pdf.Advanced\PdfCatalog.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfCIDFont.cs" Link="Pdf.Advanced\PdfCIDFont.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfContent.cs" Link="Pdf.Advanced\PdfContent.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfContents.cs" Link="Pdf.Advanced\PdfContents.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfCrossReferenceStream.cs" Link="Pdf.Advanced\PdfCrossReferenceStream.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfCrossReferenceTable.cs" Link="Pdf.Advanced\PdfCrossReferenceTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfDictionaryWithContentStream.cs" Link="Pdf.Advanced\PdfDictionaryWithContentStream.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfEmbeddedFileStream.cs" Link="Pdf.Advanced\PdfEmbeddedFileStream.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfExtGState.cs" Link="Pdf.Advanced\PdfExtGState.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfExtGStateTable.cs" Link="Pdf.Advanced\PdfExtGStateTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFileSpecification.cs" Link="Pdf.Advanced\PdfFileSpecification.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFont.cs" Link="Pdf.Advanced\PdfFont.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFontDescriptor.cs" Link="Pdf.Advanced\PdfFontDescriptor.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFontDescriptorCache.cs" Link="Pdf.Advanced\PdfFontDescriptorCache.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFontProgram.cs" Link="Pdf.Advanced\PdfFontProgram.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFontTable.cs" Link="Pdf.Advanced\PdfFontTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFormXObject.cs" Link="Pdf.Advanced\PdfFormXObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfFormXObjectTable.cs" Link="Pdf.Advanced\PdfFormXObjectTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfGroupAttributes.cs" Link="Pdf.Advanced\PdfGroupAttributes.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfImage.cs" Link="Pdf.Advanced\PdfImage.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfImage.FaxEncode.cs" Link="Pdf.Advanced\PdfImage.FaxEncode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfImageTable.cs" Link="Pdf.Advanced\PdfImageTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfImportedObjectTable.cs" Link="Pdf.Advanced\PdfImportedObjectTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfInternals.cs" Link="Pdf.Advanced\PdfInternals.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfNamedDestinationParameters.cs" Link="Pdf.Advanced\PdfNamedDestinationParameters.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfNameDictionary.cs" Link="Pdf.Advanced\PdfNameDictionary.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfObjectInternals.cs" Link="Pdf.Advanced\PdfObjectInternals.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfObjectStream.cs" Link="Pdf.Advanced\PdfObjectStream.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfPageInheritableObjects.cs" Link="Pdf.Advanced\PdfPageInheritableObjects.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfPageInternals.cs" Link="Pdf.Advanced\PdfPageInternals.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfReference.cs" Link="Pdf.Advanced\PdfReference.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfResourceMap.cs" Link="Pdf.Advanced\PdfResourceMap.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfResources.cs" Link="Pdf.Advanced\PdfResources.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfResourceTable.cs" Link="Pdf.Advanced\PdfResourceTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfShading.cs" Link="Pdf.Advanced\PdfShading.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfShadingPattern.cs" Link="Pdf.Advanced\PdfShadingPattern.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfSoftMask.cs" Link="Pdf.Advanced\PdfSoftMask.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfTilingPattern.cs" Link="Pdf.Advanced\PdfTilingPattern.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfToUnicodeMap.cs" Link="Pdf.Advanced\PdfToUnicodeMap.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfTrailer.cs" Link="Pdf.Advanced\PdfTrailer.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfTransparencyGroupAttributes.cs" Link="Pdf.Advanced\PdfTransparencyGroupAttributes.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfTrueTypeFont.cs" Link="Pdf.Advanced\PdfTrueTypeFont.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfType0Font.cs" Link="Pdf.Advanced\PdfType0Font.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfType1Font.cs" Link="Pdf.Advanced\PdfType1Font.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Advanced\PdfXObject.cs" Link="Pdf.Advanced\PdfXObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\enums\PdfAnnotationFlags.cs" Link="Pdf.Annotations\enums\PdfAnnotationFlags.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\enums\PdfRubberStampAnnotationIcon.cs" Link="Pdf.Annotations\enums\PdfRubberStampAnnotationIcon.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\enums\PdfTextAnnotationIcon.cs" Link="Pdf.Annotations\enums\PdfTextAnnotationIcon.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfAnnotation.cs" Link="Pdf.Annotations\PdfAnnotation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfAnnotations.cs" Link="Pdf.Annotations\PdfAnnotations.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfGenericAnnotation.cs" Link="Pdf.Annotations\PdfGenericAnnotation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfLinkAnnotation.cs" Link="Pdf.Annotations\PdfLinkAnnotation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfRubberStampAnnotation.cs" Link="Pdf.Annotations\PdfRubberStampAnnotation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfTextAnnotation.cs" Link="Pdf.Annotations\PdfTextAnnotation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Annotations\PdfWidgetAnnotation.cs" Link="Pdf.Annotations\PdfWidgetAnnotation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content.Objects\CObjects.cs" Link="Pdf.Content.Objects\CObjects.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content.Objects\enum\OpCodeFlags.cs" Link="Pdf.Content.Objects\enum\OpCodeFlags.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content.Objects\enum\OpCodeName.cs" Link="Pdf.Content.Objects\enum\OpCodeName.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content.Objects\Operators.cs" Link="Pdf.Content.Objects\Operators.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\Chars.cs" Link="Pdf.Content\Chars.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\CLexer.cs" Link="Pdf.Content\CLexer.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\ContentReader.cs" Link="Pdf.Content\ContentReader.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\ContentReaderException.cs" Link="Pdf.Content\ContentReaderException.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\ContentWriter.cs" Link="Pdf.Content\ContentWriter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\CParser.cs" Link="Pdf.Content\CParser.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Content\enums\Symbol.cs" Link="Pdf.Content\enums\Symbol.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\ASCII85Decode.cs" Link="Pdf.Filters\ASCII85Decode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\ASCIIHexDecode.cs" Link="Pdf.Filters\ASCIIHexDecode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\DctDecode.cs" Link="Pdf.Filters\DctDecode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\Filter.cs" Link="Pdf.Filters\Filter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\Filtering.cs" Link="Pdf.Filters\Filtering.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\FlateDecode.cs" Link="Pdf.Filters\FlateDecode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\LzwDecode.cs" Link="Pdf.Filters\LzwDecode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\NoOpFilter.cs" Link="Pdf.Filters\NoOpFilter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\PngFilter.cs" Link="Pdf.Filters\PngFilter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Filters\StreamDecoder.cs" Link="Pdf.Filters\StreamDecoder.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\AnsiEncoding.cs" Link="Pdf.Internal\AnsiEncoding.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\ColorSpaceHelper.cs" Link="Pdf.Internal\ColorSpaceHelper.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\DocEncoding.cs" Link="Pdf.Internal\DocEncoding.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\GlobalObjectTable.cs" Link="Pdf.Internal\GlobalObjectTable.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\PdfDiagnostics.cs" Link="Pdf.Internal\PdfDiagnostics.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\PdfEncoders.cs" Link="Pdf.Internal\PdfEncoders.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\RawEncoding.cs" Link="Pdf.Internal\RawEncoding.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\RawUnicodeEncoding.cs" Link="Pdf.Internal\RawUnicodeEncoding.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Internal\ThreadLocalStorage.cs" Link="Pdf.Internal\ThreadLocalStorage.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\Chars.cs" Link="Pdf.IO\Chars.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\enums\PasswordValidity.cs" Link="Pdf.IO\enums\PasswordValidity.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\enums\PdfDocumentOpenMode.cs" Link="Pdf.IO\enums\PdfDocumentOpenMode.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\enums\PdfWriterLayout.cs" Link="Pdf.IO\enums\PdfWriterLayout.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\enums\PdfWriterOptions.cs" Link="Pdf.IO\enums\PdfWriterOptions.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\enums\Symbol.cs" Link="Pdf.IO\enums\Symbol.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\Lexer.cs" Link="Pdf.IO\Lexer.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\ObjectNotAvailableException.cs" Link="Pdf.IO\ObjectNotAvailableException.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\Parser.cs" Link="Pdf.IO\Parser.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\PdfReader.cs" Link="Pdf.IO\PdfReader.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\PdfReaderOptions.cs" Link="Pdf.IO\PdfReaderOptions.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\PdfReaderException.cs" Link="Pdf.IO\PdfReaderException.cs" />
+    <Compile Include="..\PDFSharper\Pdf.IO\PdfWriter.cs" Link="Pdf.IO\PdfWriter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\Encryption\PdfEncryptionBase.cs" Link="Pdf.Security\Encryption\PdfEncryptionBase.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\Encryption\PdfEncryptionV1To4.cs" Link="Pdf.Security\Encryption\PdfEncryptionV1To4.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\Encryption\PdfEncryptionV5.cs" Link="Pdf.Security\Encryption\PdfEncryptionV5.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\Encryption\RC4.cs" Link="Pdf.Security\Encryption\RC4.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\Encryption\SASLprep.cs" Link="Pdf.Security\Encryption\SASLprep.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\enums\PdfDefaultEncryption.cs" Link="Pdf.Security\enums\PdfDefaultEncryption.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\enums\PdfUserAccessPermission.cs" Link="Pdf.Security\enums\PdfUserAccessPermission.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\CryptFilterBase.cs" Link="Pdf.Security\CryptFilterBase.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\IdentityCryptFilter.cs" Link="Pdf.Security\IdentityCryptFilter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\PdfCryptFilter.cs" Link="Pdf.Security\PdfCryptFilter.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\PdfCryptFilters.cs" Link="Pdf.Security\PdfCryptFilters.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\PdfSecurityHandler.cs" Link="Pdf.Security\PdfSecurityHandler.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\PdfSecuritySettings.cs" Link="Pdf.Security\PdfSecuritySettings.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Security\PdfStandardSecurityHandler.cs" Link="Pdf.Security\PdfStandardSecurityHandler.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfAttributesBase.cs" Link="Pdf.Structure\PdfAttributesBase.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfLayoutAttributes.cs" Link="Pdf.Structure\PdfLayoutAttributes.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfMarkedContentReference.cs" Link="Pdf.Structure\PdfMarkedContentReference.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfMarkInformation.cs" Link="Pdf.Structure\PdfMarkInformation.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfObjectReference.cs" Link="Pdf.Structure\PdfObjectReference.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfStructureElement.cs" Link="Pdf.Structure\PdfStructureElement.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfStructureTreeRoot.cs" Link="Pdf.Structure\PdfStructureTreeRoot.cs" />
+    <Compile Include="..\PDFSharper\Pdf.Structure\PdfTableAttributes.cs" Link="Pdf.Structure\PdfTableAttributes.cs" />
+    <Compile Include="..\PDFSharper\Pdf\ArrayOrSingleItemHelper.cs" Link="Pdf\ArrayOrSingleItemHelper.cs" />
+    <Compile Include="..\PDFSharper\Pdf\EntryInfoAttribute.cs" Link="Pdf\EntryInfoAttribute.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\DocumentState.cs" Link="Pdf\enums\DocumentState.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfColorMode.cs" Link="Pdf\enums\PdfColorMode.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfCustomValueCompression.cs" Link="Pdf\enums\PdfCustomValueCompression.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfFlateEncodeMode.cs" Link="Pdf\enums\PdfFlateEncodeMode.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfFontEmbedding.cs" Link="Pdf\enums\PdfFontEmbedding.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfFontEncoding.cs" Link="Pdf\enums\PdfFontEncoding.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfOutlineStyle.cs" Link="Pdf\enums\PdfOutlineStyle.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfPageDestinationType.cs" Link="Pdf\enums\PdfPageDestinationType.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfPageLayout.cs" Link="Pdf\enums\PdfPageLayout.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfPageMode.cs" Link="Pdf\enums\PdfPageMode.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfReadingDirection.cs" Link="Pdf\enums\PdfReadingDirection.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfTextStringEncoding.cs" Link="Pdf\enums\PdfTextStringEncoding.cs" />
+    <Compile Include="..\PDFSharper\Pdf\enums\PdfUseFlateDecoderForJpegImages.cs" Link="Pdf\enums\PdfUseFlateDecoderForJpegImages.cs" />
+    <Compile Include="..\PDFSharper\Pdf\KeysBase.cs" Link="Pdf\KeysBase.cs" />
+    <Compile Include="..\PDFSharper\Pdf\KeysMeta.cs" Link="Pdf\KeysMeta.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfArray.cs" Link="Pdf\PdfArray.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfBoolean.cs" Link="Pdf\PdfBoolean.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfBooleanObject.cs" Link="Pdf\PdfBooleanObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfCustomValue.cs" Link="Pdf\PdfCustomValue.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfCustomValues.cs" Link="Pdf\PdfCustomValues.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfDate.cs" Link="Pdf\PdfDate.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfDictionary.cs" Link="Pdf\PdfDictionary.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfDocument.cs" Link="Pdf\PdfDocument.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfDocumentInformation.cs" Link="Pdf\PdfDocumentInformation.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfDocumentOptions.cs" Link="Pdf\PdfDocumentOptions.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfDocumentSettings.cs" Link="Pdf\PdfDocumentSettings.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfInteger.cs" Link="Pdf\PdfInteger.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfLongInteger.cs" Link="Pdf\PdfLongInteger.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfIntegerObject.cs" Link="Pdf\PdfIntegerObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfLongIntegerObject.cs" Link="Pdf\PdfLongIntegerObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfItem.cs" Link="Pdf\PdfItem.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfLiteral.cs" Link="Pdf\PdfLiteral.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfMetadata.cs" Link="Pdf\PdfMetadata.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfName.cs" Link="Pdf\PdfName.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNameObject.cs" Link="Pdf\PdfNameObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNameTreeNode.cs" Link="Pdf\PdfNameTreeNode.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNull.cs" Link="Pdf\PdfNull.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNullObject.cs" Link="Pdf\PdfNullObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNumber.cs" Link="Pdf\PdfNumber.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNumberObject.cs" Link="Pdf\PdfNumberObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfNumberTreeNode.cs" Link="Pdf\PdfNumberTreeNode.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfObject.cs" Link="Pdf\PdfObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfObjectID.cs" Link="Pdf\PdfObjectID.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfOutline.cs" Link="Pdf\PdfOutline.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfOutlineCollection.cs" Link="Pdf\PdfOutlineCollection.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfPage.cs" Link="Pdf\PdfPage.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfPages.cs" Link="Pdf\PdfPages.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfReal.cs" Link="Pdf\PdfReal.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfRealObject.cs" Link="Pdf\PdfRealObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfRectangle.cs" Link="Pdf\PdfRectangle.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfString.cs" Link="Pdf\PdfString.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfStringObject.cs" Link="Pdf\PdfStringObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfUInteger.cs" Link="Pdf\PdfUInteger.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfUIntegerObject.cs" Link="Pdf\PdfUIntegerObject.cs" />
+    <Compile Include="..\PDFSharper\Pdf\PdfViewerPreferences.cs" Link="Pdf\PdfViewerPreferences.cs" />
+    <Compile Include="..\PDFSharper\Pdf\TrimMargins.cs" Link="Pdf\TrimMargins.cs" />
+    <Compile Include="..\PDFSharper\Properties\GlobalDeclarations.cs" Link="Properties\GlobalDeclarations.cs" />
+    <Compile Include="..\PDFSharper\Properties\PDFSharperProductVersionInformation.cs" Link="Properties\PDFSharperProductVersionInformation.cs" />
+    <Compile Include="..\PDFSharper\root\enums\PageOrientation.cs" Link="root\enums\PageOrientation.cs" />
+    <Compile Include="..\PDFSharper\root\enums\PageSize.cs" Link="root\enums\PageSize.cs" />
+    <Compile Include="..\PDFSharper\root\enums\PSMsgID.cs" Link="root\enums\PSMsgID.cs" />
+    <Compile Include="..\PDFSharper\root\Capabilities.cs" Link="root\Capabilities.cs" />
+    <Compile Include="..\PDFSharper\root\PageSizeConverter.cs" Link="root\PageSizeConverter.cs" />
+    <Compile Include="..\PDFSharper\root\PDFSharperException.cs" Link="root\PDFSharperException.cs" />
+    <Compile Include="..\PDFSharper\root\PSSR.cs" Link="root\PSSR.cs" />
+    <Compile Include="..\PDFSharper\root\VersionInfo.cs" Link="root\VersionInfo.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility.Drawing\XGraphicsExtensions.cs" Link="UniversalAccessibility.Drawing\XGraphicsExtensions.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\enums\PdfBlockLevelElementTag.cs" Link="UniversalAccessibility\enums\PdfBlockLevelElementTag.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\enums\PdfGroupingElementTag.cs" Link="UniversalAccessibility\enums\PdfGroupingElementTag.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\enums\PdfIllustrationElementTag.cs" Link="UniversalAccessibility\enums\PdfIllustrationElementTag.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\enums\PdfInlineLevelElementTag.cs" Link="UniversalAccessibility\enums\PdfInlineLevelElementTag.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\PdfRendererExtensions.cs" Link="UniversalAccessibility\PdfRendererExtensions.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\StructureBuilder.cs" Link="UniversalAccessibility\StructureBuilder.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\StructureElementStack.cs" Link="UniversalAccessibility\StructureElementStack.cs" />
+    <Compile Include="..\PDFSharper\UniversalAccessibility\UAManager.cs" Link="UniversalAccessibility\UAManager.cs" />
+    <Compile Include="..\PDFSharper\Windows\enums\RenderMode.cs" Link="Windows\enums\RenderMode.cs" />
+    <Compile Include="..\PDFSharper\Windows\enums\Zoom.cs" Link="Windows\enums\Zoom.cs" />
+    <Compile Include="..\PDFSharper\Windows\VisualPresenter.cs" Link="Windows\VisualPresenter.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\PDFSharper\Resources\Messages.de.restext" Link="Resources\Messages.de.restext" />
+    <EmbeddedResource Include="..\PDFSharper\Resources\Messages.restext" Link="Resources\Messages.restext" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.System\PDFSharper.System.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PDFSharper.Tests-wpf, PublicKey=00240000048000009400000006020000002400005253413100040000010001008794e803e566eccc3c9181f52c4f7044e5442cc2ce3cbba9fc11bc4186ba2e446cd31deea20c1a8f499e978417fad2bc74143a4f8398f7cf5c5c0271b0f7fe907c537cff28b9d582da41289d1dae90168a3da2a5ed1115210a18fdae832479d3e639ca4003286ba8b98dc9144615c040ed838981ac816112df3b5a9e7cab4fbb" />
+    <InternalsVisibleTo Include="PDFSharper.TestHelper-wpf, PublicKey=00240000048000009400000006020000002400005253413100040000010001008794e803e566eccc3c9181f52c4f7044e5442cc2ce3cbba9fc11bc4186ba2e446cd31deea20c1a8f499e978417fad2bc74143a4f8398f7cf5c5c0271b0f7fe907c537cff28b9d582da41289d1dae90168a3da2a5ed1115210a18fdae832479d3e639ca4003286ba8b98dc9144615c040ed838981ac816112df3b5a9e7cab4fbb" />
+  </ItemGroup>
+
+  <!--<ItemGroup>
+    <PackageReference Include="System.Reflection.MetadataLoadContext" />
+  </ItemGroup>-->
+
+</Project>

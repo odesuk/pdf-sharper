@@ -3,8 +3,8 @@
 
 using System.Diagnostics;
 using MigraDoc.Rendering.Extensions;
-using PdfSharp.Charting;
-using PdfSharp.Drawing;
+using PDFSharper.Charting;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering.ChartMapper
 {

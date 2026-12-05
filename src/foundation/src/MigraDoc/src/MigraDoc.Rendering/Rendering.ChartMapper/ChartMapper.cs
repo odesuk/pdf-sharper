@@ -2,8 +2,8 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Diagnostics;
-using PdfSharp.Charting;
-using PdfSharp.Drawing;
+using PDFSharper.Charting;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 
 namespace MigraDoc.Rendering.ChartMapper

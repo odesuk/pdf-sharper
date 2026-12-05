@@ -2,13 +2,13 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Collections;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.Security;
+using PDFSharper.Pdf;
+using PDFSharper.Pdf.Security;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.Rendering;
 #if CORE
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
 #endif
 #if WPF
 using System.IO;

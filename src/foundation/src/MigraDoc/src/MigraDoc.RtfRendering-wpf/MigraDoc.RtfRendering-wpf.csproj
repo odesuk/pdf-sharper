@@ -1,6 +1,6 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net6.0-windows;net472</TargetFrameworks>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <RootNamespace>MigraDoc</RootNamespace>
     <DefineConstants>WPF</DefineConstants>
@@ -202,8 +202,8 @@
     <DefineConstants>$(DefineConstants);TRACE;WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp-wpf\PdfSharp-wpf.csproj" />
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp.Charting-wpf\PdfSharp.Charting-wpf.csproj" />
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper-wpf\PDFSharper-wpf.csproj" />
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper.Charting-wpf\PDFSharper.Charting-wpf.csproj" />
     <ProjectReference Include="..\MigraDoc.DocumentObjectModel\MigraDoc.DocumentObjectModel.csproj" />
     <ProjectReference Include="..\MigraDoc.Rendering-wpf\MigraDoc.Rendering-wpf.csproj" />
   </ItemGroup>

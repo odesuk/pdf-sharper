@@ -7,17 +7,17 @@ using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.Rendering;
 using MigraDoc.RtfRendering;
-using PdfSharp.Fonts;
-using PdfSharp.Logging;
-using PdfSharp.Quality;
-using PdfSharp.Snippets.Font;
-using PdfSharp.TestHelper;
+using PDFSharper.Fonts;
+using PDFSharper.Logging;
+using PDFSharper.Quality;
+using PDFSharper.Snippets.Font;
+using PDFSharper.TestHelper;
 using Xunit;
 using FluentAssertions;
 
 namespace MigraDoc.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class TextTests
     {
         [Fact]

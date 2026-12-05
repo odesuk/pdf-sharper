@@ -3,7 +3,7 @@
 
 using System.Diagnostics;
 using MigraDoc.DocumentObjectModel;
-using PdfSharp.Charting;
+using PDFSharper.Charting;
 
 namespace MigraDoc.Rendering.ChartMapper
 {

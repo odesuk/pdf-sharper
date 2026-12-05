@@ -2,26 +2,26 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Runtime.InteropServices;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
-using PdfSharp.Pdf.Security;
+using PDFSharper.Pdf;
+using PDFSharper.Pdf.IO;
+using PDFSharper.Pdf.Security;
 using MigraDoc.Rendering;
 using Xunit;
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using MigraDoc.DocumentObjectModel;
-using PdfSharp;
-using PdfSharp.Drawing;
-using PdfSharp.FontResolver;
-using PdfSharp.Fonts;
-using PdfSharp.Logging;
-using PdfSharp.TestHelper;
-using PdfSharp.TestHelper.Analysis.ContentStream;
+using PDFSharper;
+using PDFSharper.Drawing;
+using PDFSharper.FontResolver;
+using PDFSharper.Fonts;
+using PDFSharper.Logging;
+using PDFSharper.TestHelper;
+using PDFSharper.TestHelper.Analysis.ContentStream;
 using static MigraDoc.Tests.SecurityTestHelper;
 
 namespace MigraDoc.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class SecurityTests : IDisposable
     {
         public SecurityTests()
@@ -830,7 +830,7 @@ namespace MigraDoc.Tests
                 using var loggerFactory = LoggerFactory.Create(builder =>
                 {
                     builder
-                        .AddFilter("PDFsharp", LogLevel.Warning)
+                        .AddFilter("PDFSharper", LogLevel.Warning)
                         .AddFilter(level => true)
                         .AddProvider(listLoggerProvider)
                         .AddConsole();
@@ -929,8 +929,8 @@ namespace MigraDoc.Tests
                 // We don’t know the saved CreationDate exactly, but it should be less than 5 seconds ago.
                 (documentInfo.CreationDate - date).TotalMilliseconds.Should().BeLessThan(5000, "PDF CreationDate should be less than 5 seconds ago.");
                 documentInfo.Creator.Should().Be(MigraDocProductVersionInformation.Creator, "PDF Creator should match");
-                //documentInfo.Producer.Should().Be($"{PdfSharpProductVersionInformation.Creator} under {RuntimeInformation.OSDescription}", "PDF Producer should match");
-                documentInfo.Producer.Should().StartWith(PdfSharpProductVersionInformation.Creator, "PDF Producer should match");
+                //documentInfo.Producer.Should().Be($"{PDFSharperProductVersionInformation.Creator} under {RuntimeInformation.OSDescription}", "PDF Producer should match");
+                documentInfo.Producer.Should().StartWith(PDFSharperProductVersionInformation.Creator, "PDF Producer should match");
 
 
                 // Analyze the drawn text in the PDF’s content stream.
@@ -979,10 +979,10 @@ namespace MigraDoc.Tests
                 }
 
                 // Inspect log entries for not containing cryptographic exception entries.
-                var pdfSharpLogger = listLoggerProvider.GetLogger("PDFsharp");
-                pdfSharpLogger.Should().NotBeNull();
+                var PDFSharperLogger = listLoggerProvider.GetLogger("PDFSharper");
+                PDFSharperLogger.Should().NotBeNull();
 
-                foreach (var logEntry in pdfSharpLogger!.GetLogEntries())
+                foreach (var logEntry in PDFSharperLogger!.GetLogEntries())
                     logEntry.Message.Should().NotContain("A cryptographic exception occurred");
 
             }

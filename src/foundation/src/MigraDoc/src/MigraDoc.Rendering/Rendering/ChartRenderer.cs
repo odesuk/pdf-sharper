@@ -1,9 +1,9 @@
 // MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel.Shapes.Charts;
-using PdfSharp.Charting;
+using PDFSharper.Charting;
 using Chart = MigraDoc.DocumentObjectModel.Shapes.Charts.Chart;
 using PlotArea = MigraDoc.DocumentObjectModel.Shapes.Charts.PlotArea;
 using VerticalAlignment = MigraDoc.DocumentObjectModel.Tables.VerticalAlignment;

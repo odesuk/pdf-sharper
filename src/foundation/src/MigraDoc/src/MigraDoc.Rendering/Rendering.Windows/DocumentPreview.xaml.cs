@@ -5,11 +5,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.IO;
 using System.Windows.Markup;
-using PdfSharp.Events;
+using PDFSharper.Events;
 
 namespace MigraDoc.Rendering.Windows
 {
@@ -26,7 +26,7 @@ namespace MigraDoc.Rendering.Windows
             InitializeComponent();
             Width = Double.NaN;
             Height = Double.NaN;
-            //this.preview.SetRenderEvent(new PdfSharp.Forms.PagePreview.RenderEvent(RenderPage));
+            //this.preview.SetRenderEvent(new PDFSharper.Forms.PagePreview.RenderEvent(RenderPage));
         }
 
         /// <summary>
@@ -146,7 +146,7 @@ namespace MigraDoc.Rendering.Windows
                         {
                             _page = value;
                             //PageInfo pageInfo = this.renderer.formattedDocument.GetPageInfo(this.page);
-                            //if (pageInfo.Orientation == PdfSharp.PageOrientation.Portrait)
+                            //if (pageInfo.Orientation == PDFSharper.PageOrientation.Portrait)
                             //  this.viewer.PageSize = new Size((int)pageInfo.Width, (int)pageInfo.Height);
                             //else
                             //  this.viewer.PageSize = new Size((int)pageInfo.Height, (int)pageInfo.Width);
@@ -234,7 +234,7 @@ namespace MigraDoc.Rendering.Windows
             }
 
             var pageInfo = Renderer.FormattedDocument.GetPageInfo(page);
-            if (pageInfo.Orientation == PdfSharp.PageOrientation.Portrait)
+            if (pageInfo.Orientation == PDFSharper.PageOrientation.Portrait)
             {
                 width = pageInfo.Width;
                 height = pageInfo.Height;

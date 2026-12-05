@@ -3,7 +3,7 @@
 
 using System.Diagnostics;
 using MigraDoc.DocumentObjectModel.Internals;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.DocumentObjectModel.Visitors;

@@ -4,7 +4,7 @@
 #define CACHE_FONTS_
 
 using System.Diagnostics;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 
 namespace MigraDoc.Rendering

@@ -6,12 +6,12 @@ using MigraDoc.DocumentObjectModel.IO;
 using MigraDoc.DocumentObjectModel.Tests.Helper;
 using Xunit;
 using FluentAssertions;
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
 
 namespace MigraDoc.DocumentObjectModel.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class SerializerTests
     {
         [Fact]
@@ -191,7 +191,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
         [Fact]
         public void Test_WriteAndReadMdddl_String_and_DocumentObject()
         {
-            PdfSharpCore.ResetAll();
+            PDFSharperCore.ResetAll();
             try
             {
                 GlobalFontSettings.FontResolver = new SegoeWpFontResolver();
@@ -245,14 +245,14 @@ namespace MigraDoc.DocumentObjectModel.Tests
             }
             finally
             {
-                PdfSharpCore.ResetAll();
+                PDFSharperCore.ResetAll();
             }
         }
 
         [Fact]
         public void Test_WriteAndReadMdddl_String_and_DocumentObject_Inherited()
         {
-            PdfSharpCore.ResetAll();
+            PDFSharperCore.ResetAll();
             try
             {
                 GlobalFontSettings.FontResolver = new SegoeWpFontResolver();
@@ -315,14 +315,14 @@ namespace MigraDoc.DocumentObjectModel.Tests
             }
             finally
             {
-                PdfSharpCore.ResetAll();
+                PDFSharperCore.ResetAll();
             }
         }
 
         [Fact]
         public void Test_WriteAndReadMdddl_String_and_DocumentObject_Override_Inherited()
         {
-            PdfSharpCore.ResetAll();
+            PDFSharperCore.ResetAll();
             try
             {
                 GlobalFontSettings.FontResolver = new SegoeWpFontResolver();
@@ -388,7 +388,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
             }
             finally
             {
-                PdfSharpCore.ResetAll();
+                PDFSharperCore.ResetAll();
             }
         }
 
@@ -937,7 +937,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
         [Fact]
         public void Test_WriteAndReadMdddl_Style_Inheritance()
         {
-            PdfSharpCore.ResetAll();
+            PDFSharperCore.ResetAll();
             try
             {
                 GlobalFontSettings.FontResolver = new SegoeWpFontResolver();
@@ -1128,7 +1128,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
             }
             finally
             {
-                PdfSharpCore.ResetAll();
+                PDFSharperCore.ResetAll();
             }
         }
 
@@ -1399,7 +1399,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
                 {
                     Title = "A Title",
                     Subject = "A subject with a \r\n line break",
-                    Author = "empira"
+                    Author = "Tateeda"
                 },
             };
 

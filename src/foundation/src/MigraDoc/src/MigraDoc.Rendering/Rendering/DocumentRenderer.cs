@@ -3,14 +3,14 @@
 
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using PdfSharp.Pdf;
-using PdfSharp.Drawing;
+using PDFSharper.Pdf;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Visitors;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering.Resources;
-using PdfSharp.Events;
+using PDFSharper.Events;
 
 namespace MigraDoc.Rendering
 {

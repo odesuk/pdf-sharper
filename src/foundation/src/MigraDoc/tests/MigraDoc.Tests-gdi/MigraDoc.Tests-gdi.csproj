@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net6.0-windows;net472</TargetFrameworks>
+        <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
     </PropertyGroup>
 
@@ -20,7 +20,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Compile Include="..\..\..\..\..\foundation\src\shared\src\PdfSharp.System\System\CompilerServices.cs" Link="CompilerServices.cs" />
+        <Compile Include="..\..\..\..\..\foundation\src\shared\src\PDFSharper.System\System\CompilerServices.cs" Link="CompilerServices.cs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -39,11 +39,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\..\..\tools\src\PdfSharp.TestHelper-gdi\PdfSharp.TestHelper-gdi.csproj" />
-        <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp-gdi\PdfSharp-gdi.csproj" />
-        <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp.Charting-gdi\PdfSharp.Charting-gdi.csproj" />
-        <ProjectReference Include="..\..\..\shared\src\PdfSharp.Snippets-gdi\PdfSharp.Snippets-gdi.csproj" />
-        <ProjectReference Include="..\..\..\shared\src\PdfSharp.Testing-gdi\PdfSharp.Testing-gdi.csproj" />
+        <ProjectReference Include="..\..\..\..\..\tools\src\PDFSharper.TestHelper-gdi\PDFSharper.TestHelper-gdi.csproj" />
+        <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper-gdi\PDFSharper-gdi.csproj" />
+        <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper.Charting-gdi\PDFSharper.Charting-gdi.csproj" />
+        <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets-gdi\PDFSharper.Snippets-gdi.csproj" />
+        <ProjectReference Include="..\..\..\shared\src\PDFSharper.Testing-gdi\PDFSharper.Testing-gdi.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.DocumentObjectModel\MigraDoc.DocumentObjectModel.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.Rendering-gdi\MigraDoc.Rendering-gdi.csproj" />
         <ProjectReference Include="..\..\src\MigraDoc.RtfRendering-gdi\MigraDoc.RtfRendering-gdi.csproj" />

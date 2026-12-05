@@ -2,11 +2,11 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Diagnostics;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.Rendering.Extensions;
-using Font = PdfSharp.Charting.Font;
-using Underline = PdfSharp.Charting.Underline;
+using Font = PDFSharper.Charting.Font;
+using Underline = PDFSharper.Charting.Underline;
 
 namespace MigraDoc.Rendering.ChartMapper
 {

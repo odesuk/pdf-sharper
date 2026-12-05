@@ -6,17 +6,17 @@
 
 ## Nuget packages
 
-[PDFsharp.NuGet README.md](..\src\foundation\nuget\src\PDFsharp.NuGet\README.md)  
-[PDFsharp.NuGet Description.txt](..\src\foundation\nuget\src\PDFsharp.NuGet\Description.txt)  
-[PDFsharp.NuGet ReleaseNotes.txt](..\src\foundation\nuget\src\PDFsharp.NuGet\ReleaseNotes.txt)
+[PDFSharper.NuGet README.md](..\src\foundation\nuget\src\PDFSharper.NuGet\README.md)  
+[PDFSharper.NuGet Description.txt](..\src\foundation\nuget\src\PDFSharper.NuGet\Description.txt)  
+[PDFSharper.NuGet ReleaseNotes.txt](..\src\foundation\nuget\src\PDFSharper.NuGet\ReleaseNotes.txt)
 
-[PDFsharp.NuGet-gdi README.md](..\src\foundation\nuget\src\PDFsharp.NuGet-gdi\README.md)  
-[PDFsharp.NuGet-gdi Description.txt](..\src\foundation\nuget\src\PDFsharp.NuGet-gdi\Description.txt)  
-[PDFsharp.NuGet-gdi ReleaseNotes.txt](..\src\foundation\nuget\src\PDFsharp.NuGet-gdi\ReleaseNotes.txt)
+[PDFSharper.NuGet-gdi README.md](..\src\foundation\nuget\src\PDFSharper.NuGet-gdi\README.md)  
+[PDFSharper.NuGet-gdi Description.txt](..\src\foundation\nuget\src\PDFSharper.NuGet-gdi\Description.txt)  
+[PDFSharper.NuGet-gdi ReleaseNotes.txt](..\src\foundation\nuget\src\PDFSharper.NuGet-gdi\ReleaseNotes.txt)
 
-[PDFsharp.NuGet-wpf README.md](..\src\foundation\nuget\src\PDFsharp.NuGet-wpf\README.md)  
-[PDFsharp.NuGet-wpf Description.txt](..\src\foundation\nuget\src\PDFsharp.NuGet-wpf\Description.txt)  
-[PDFsharp.NuGet-wpf ReleaseNotes.txt](..\src\foundation\nuget\src\PDFsharp.NuGet-wpf\ReleaseNotes.txt)
+[PDFSharper.NuGet-wpf README.md](..\src\foundation\nuget\src\PDFSharper.NuGet-wpf\README.md)  
+[PDFSharper.NuGet-wpf Description.txt](..\src\foundation\nuget\src\PDFSharper.NuGet-wpf\Description.txt)  
+[PDFSharper.NuGet-wpf ReleaseNotes.txt](..\src\foundation\nuget\src\PDFSharper.NuGet-wpf\ReleaseNotes.txt)
 
 [MigraDoc.NuGet README.md](..\src\foundation\nuget\src\MigraDoc.NuGet\README.md)  
 [MigraDoc.NuGet Description.txt](..\src\foundation\nuget\src\MigraDoc.NuGet\Description.txt)  

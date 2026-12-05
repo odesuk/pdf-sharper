@@ -4,4 +4,4 @@ MigraDoc is a .NET library that allows developers to create documents such as PD
 
 This package relies on Windows Presentation Foundation (WPF) and can be used under Windows only.
 
-See [docs.pdfsharp.net](https://docs.pdfsharp.net) for details.
+See the [project page](https://github.com/odesuk/pdf-sharper) for details.

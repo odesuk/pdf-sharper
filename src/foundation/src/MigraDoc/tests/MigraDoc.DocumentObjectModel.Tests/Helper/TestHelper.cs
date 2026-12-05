@@ -1,8 +1,8 @@
 ﻿// MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
 using MigraDoc.DocumentObjectModel.Tables;
 using FluentAssertions;
 

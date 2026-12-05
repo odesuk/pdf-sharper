@@ -9,7 +9,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Windows;
 //using System.Windows.Forms;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.Rendering;
 
 namespace MigraDoc.Rendering.Forms
@@ -26,7 +26,7 @@ namespace MigraDoc.Rendering.Forms
     [Obsolete("This class won't be implemented; it will be removed soon.")]
     public class DocumentPreview : System.Windows.Window
     {
-        //private PdfSharp.Forms.PagePreview preview;
+        //private PDFSharper.Forms.PagePreview preview;
         //private System.ComponentModel.Container components = null;
 
         /// <summary>
@@ -37,7 +37,7 @@ namespace MigraDoc.Rendering.Forms
         {
             InitializeComponent();
             //this.preview.ZoomChanged += new EventHandler(preview_ZoomChanged);
-            //this.preview.SetRenderEvent(new PdfSharp.Forms.PagePreview.RenderEvent(RenderPage));
+            //this.preview.SetRenderEvent(new PDFSharper.Forms.PagePreview.RenderEvent(RenderPage));
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace MigraDoc.Rendering.Forms
                 //    {
                 //      this.page = value;
                 //      PageInfo pageInfo = this.renderer.formattedDocument.GetPageInfo(this.page);
-                //      if (pageInfo.Orientation == PdfSharp.PageOrientation.Portrait)
+                //      if (pageInfo.Orientation == PDFSharper.PageOrientation.Portrait)
                 //        this.preview.PageSize = new Size((int)pageInfo.Width, (int)pageInfo.Height);
                 //      else
                 //        this.preview.PageSize = new Size((int)pageInfo.Height, (int)pageInfo.Width);
@@ -328,9 +328,9 @@ namespace MigraDoc.Rendering.Forms
             get { return Forms.Zoom.Percent100; } // (Zoom)this.preview.Zoom; }
             set
             {
-                //if (this.preview.Zoom != (PdfSharp.Forms.Zoom)value)
+                //if (this.preview.Zoom != (PDFSharper.Forms.Zoom)value)
                 //{
-                //  this.preview.Zoom = (PdfSharp.Forms.Zoom)value;
+                //  this.preview.Zoom = (PDFSharper.Forms.Zoom)value;
                 //  OnZoomChanged(new EventArgs());
                 //}
             }
@@ -451,7 +451,7 @@ namespace MigraDoc.Rendering.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            //this.preview = new PdfSharp.Forms.PagePreview();
+            //this.preview = new PDFSharper.Forms.PagePreview();
             //this.SuspendLayout();
             //// 
             //// preview
@@ -465,7 +465,7 @@ namespace MigraDoc.Rendering.Forms
             //this.preview.PageSize = new System.Drawing.Size(595, 842);
             //this.preview.Size = new System.Drawing.Size(200, 200);
             //this.preview.TabIndex = 0;
-            //this.preview.Zoom = PdfSharp.Forms.Zoom.FullPage;
+            //this.preview.Zoom = PDFSharper.Forms.Zoom.FullPage;
             //this.preview.ZoomPercent = 15;
             //// 
             //// PagePreview

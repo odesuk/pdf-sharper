@@ -1,8 +1,8 @@
 // MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
-using PdfSharp;
-using PdfSharp.Drawing;
+using PDFSharper;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering
 {

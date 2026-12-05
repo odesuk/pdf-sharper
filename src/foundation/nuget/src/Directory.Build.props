@@ -1,4 +1,4 @@
-﻿<Project>
+<Project>
 	<Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
 	<ItemGroup>
@@ -12,13 +12,16 @@
 		<NuGetReleaseNotes>@(ReleaseNotesFileContents->'%(Identity)', '%0d')</NuGetReleaseNotes>
 		<DebugBuildMessage>***** THIS IS A DEBUG BUILD - DO NOT PUBLISH *****%0d</DebugBuildMessage>
 
-		<!--<NuGetProjectUrl>https://docs.pdfsharp.net</NuGetProjectUrl>-->
-		<NuGetProjectUrl>https://docs.pdfsharp.net</NuGetProjectUrl>
-		<NuGetTags_PdfSharp>PDFsharp PDF creation</NuGetTags_PdfSharp>
-		<NuGetTags_MigraDoc>MigraDoc PDFsharp PDF Document Generation</NuGetTags_MigraDoc>
+		<NuGetProjectUrl>https://github.com/odesuk/pdf-sharper</NuGetProjectUrl>
+		<NuGetTags_PDFSharper>PDFSharper PDF creation</NuGetTags_PDFSharper>
+		<NuGetTags_MigraDoc>MigraDoc PDFSharper PDF Document Generation</NuGetTags_MigraDoc>
 	</PropertyGroup>
 
-	<Target Name="SetNuspecProperties" BeforeTargets="GenerateNuspec">
+	<!--
+	_GetOutputItemsFromPack reads the .nuspec to compute the output file names and runs before
+	GenerateNuspec, so the token values must be available by then.
+	-->
+	<Target Name="SetNuspecProperties" DependsOnTargets="$(GetPackageVersionDependsOn)" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec">
 
 		<ReadLinesFromFile File="@(DescriptionFile)">
 			<Output TaskParameter="Lines" ItemName="DescriptionFileContents" />
@@ -29,7 +32,7 @@
 		</ReadLinesFromFile>
 
 		<PropertyGroup>
-			<NuspecProperties>$(NuspecProperties);id=$(NuGetId)</NuspecProperties>
+			<NuspecProperties>id=$(NuGetId)</NuspecProperties>
 			<NuspecProperties>$(NuspecProperties);title=$(NuGetTitle)</NuspecProperties>
 			<NuspecProperties>$(NuspecProperties);config=$(Configuration)</NuspecProperties>
 			<NuspecProperties>$(NuspecProperties);version=$(PackageVersion)</NuspecProperties>

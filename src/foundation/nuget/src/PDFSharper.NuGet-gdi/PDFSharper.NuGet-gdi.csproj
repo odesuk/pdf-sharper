@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\..\..\StrongnameKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <NuspecFile>$(MSBuildThisFileDirectory)$(MSBuildProjectName).nuspec</NuspecFile>
+    <NuGetId>PDFSharper-GDI</NuGetId>
+    <NuGetTitle>PDFSharper for Windows Forms apps</NuGetTitle>
+    <NuGetDescription Condition=" '$(Configuration)'=='Debug' ">$(DebugBuildMessage)%0D$(NuGetDescription)</NuGetDescription>
+    <NuGetSummary>A .NET library for processing PDF.</NuGetSummary>
+    <NuGetTags>$(NuGetTags_PDFSharper)</NuGetTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\PDFSharper\src\PDFSharper-gdi\PDFSharper-gdi.csproj" />
+    <ProjectReference Include="..\..\..\src\PDFSharper\src\PDFSharper.Charting-gdi\PDFSharper.Charting-gdi.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.Quality-gdi\PDFSharper.Quality-gdi.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.Snippets-gdi\PDFSharper.Snippets-gdi.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.System\PDFSharper.System.csproj" />
+    <ProjectReference Include="..\..\..\src\shared\src\PDFSharper.WPFonts\PDFSharper.WPFonts.csproj" />
+  </ItemGroup>
+
+</Project>

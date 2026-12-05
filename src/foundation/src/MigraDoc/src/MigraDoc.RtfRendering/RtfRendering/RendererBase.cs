@@ -6,7 +6,7 @@ using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.DocumentObjectModel.Internals;
-using PdfSharp.Diagnostics;
+using PDFSharper.Diagnostics;
 using BorderStyle = MigraDoc.DocumentObjectModel.BorderStyle;
 using Color = MigraDoc.DocumentObjectModel.Color;
 using TabAlignment = MigraDoc.DocumentObjectModel.TabAlignment;
@@ -358,7 +358,7 @@ namespace MigraDoc.RtfRendering
         }
 
         /// <summary>
-        /// Renders a trailing standard paragraph in case the last element in elements isn’t a paragraph.
+        /// Renders a trailing standard paragraph in case the last element in elements isnï¿½t a paragraph.
         /// (Some RTF elements need to close with a paragraph.)
         /// </summary>
         protected void RenderTrailingParagraph(DocumentElements elements)

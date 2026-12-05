@@ -1,4 +1,4 @@
-﻿// MigraDoc - Creating Documents on the Fly
+// MigraDoc - Creating Documents on the Fly
 // See the LICENSE file in the solution root for more information.
 
 namespace MigraDoc
@@ -15,7 +15,7 @@ namespace MigraDoc
         /// <summary>
         /// The title of the product.
         /// </summary>
-        public const string Title = "empira MigraDoc";
+        public const string Title = "MigraDoc";
 
         /// <summary>
         /// A characteristic description of the product.
@@ -44,7 +44,7 @@ namespace MigraDoc
 
         /// <summary>
         /// The PDF creator application information string.
-        /// The PDF producer (created by) is PDFsharp anyway.
+        /// The PDF producer (created by) is PDFSharper anyway.
         /// </summary>
         public static readonly string Creator = $"{Title} {GitVersionInformation.NuGetVersion} ({Url})";
 
@@ -61,7 +61,7 @@ namespace MigraDoc
         /// <summary>
         /// The home page of this product.
         /// </summary>
-        public const string Url = "www.pdfsharp.net";
+        public const string Url = "https://github.com/odesuk/pdf-sharper";
 
         /// <summary>
         /// Unused.
@@ -71,22 +71,22 @@ namespace MigraDoc
         /// <summary>
         /// The company that created/owned the product.
         /// </summary>
-        public const string Company = "empira Software GmbH, Troisdorf (Cologne Area), Germany";
+        public const string Company = "Tateeda";
 
         /// <summary>
         /// The name of the product.
         /// </summary>
-        public const string Product = "empira MigraDoc";
+        public const string Product = "MigraDoc";
 
         /// <summary>
         /// The copyright information.
         /// </summary>
-        public const string Copyright = "Copyright © 2001-2024 empira Software GmbH."; // Also used as NuGet Copyright.
+        public const string Copyright = "Copyright © 2026 Tateeda."; // Also used as NuGet Copyright.
 
         /// <summary>
         /// The trademark of the product.
         /// </summary>
-        public const string Trademark = "empira MigraDoc";
+        public const string Trademark = "MigraDoc";
 
         /// <summary>
         /// Unused.
@@ -97,7 +97,7 @@ namespace MigraDoc
 #if DEBUG_
         // ReSharper disable RedundantNameQualifier
         //public static int BuildNumber = (System.DateTime.Now - new System.DateTime(2001, 7, 4)).Days;
-        public static int BuildNumber = (System.DateTime.Now - new System.DateTime(2005, 1, 1)).Days; // Same BuildNumber like PDFsharp
+        public static int BuildNumber = (System.DateTime.Now - new System.DateTime(2005, 1, 1)).Days; // Same BuildNumber like PDFSharper
                                                                                                       // ReSharper restore RedundantNameQualifier
 #endif
 
@@ -115,22 +115,22 @@ namespace MigraDoc
         /// Package IDs may not contain any spaces or characters that are invalid in an URL. In general, they follow the same rules as .NET namespaces do.
         /// So Foo.Bar is a valid ID, Foo! and Foo Bar are not. 
         /// </summary>
-        public const string NuGetID = "PDFsharp-MigraDoc";
+        public const string NuGetID = "PDFSharper-MigraDoc";
 
         /// <summary>
         /// Nuspec Doc: The human-friendly title of the package displayed in the Manage NuGet Packages dialog. If none is specified, the ID is used instead. 
         /// </summary>
-        public const string NuGetTitle = "PDFsharp + MigraDoc";
+        public const string NuGetTitle = "PDFSharper + MigraDoc";
 
         /// <summary>
         /// Nuspec Doc: A comma-separated list of authors of the package code.
         /// </summary>
-        public const string NuGetAuthors = "empira Software GmbH";
+        public const string NuGetAuthors = "Tateeda";
 
         /// <summary>
         /// Nuspec Doc: A comma-separated list of the package creators. This is often the same list as in authors. This is ignored when uploading the package to the NuGet.org Gallery. 
         /// </summary>
-        public const string NuGetOwners = "empira Software GmbH";
+        public const string NuGetOwners = "Tateeda";
 
         /// <summary>
         /// Nuspec Doc: A long description of the package. This shows up in the right pane of the Add Package Dialog as well as in the Package Manager Console when listing packages using the Get-Package command. 
@@ -156,17 +156,17 @@ namespace MigraDoc
         /// <summary>
         /// Nuspec Doc: A URL for the home page of the package.
         /// </summary>
-        public const string NuGetProjectUrl = "http://www.pdfsharp.net/";
+        public const string NuGetProjectUrl = "https://github.com/odesuk/pdf-sharper";
 
         /// <summary>
         /// Nuspec Doc: A URL for the image to use as the icon for the package in the Manage NuGet Packages dialog box. This should be a 32x32-pixel .png file that has a transparent background.
         /// </summary>
-        public const string NuGetIconUrl = "http://www.pdfsharp.net/resources/MigraDoc-Logo-32x32.png";
+        public const string NuGetIconUrl = "https://raw.githubusercontent.com/odesuk/pdf-sharper/main/branding/icons/MigraDoc-128x128.png";
 
         /// <summary>
         /// Nuspec Doc: A link to the license that the package is under.
         /// </summary>                  
-        public const string NuGetLicenseUrl = "http://www.pdfsharp.net/MigraDoc_License.ashx";
+        public const string NuGetLicenseUrl = "https://github.com/odesuk/pdf-sharper/blob/main/LICENSE";
 
         /// <summary>
         /// Nuspec Doc: A Boolean value that specifies whether the client needs to ensure that the package license (described by licenseUrl) is accepted before the package is installed.
@@ -177,7 +177,7 @@ namespace MigraDoc
         /// Nuspec Doc: A space-delimited list of tags and keywords that describe the package. This information is used to help make sure users can find the package using
         /// searches in the Add Package Reference dialog box or filtering in the Package Manager Console window.
         /// </summary>                  
-        public const string NuGetTags = "MigraDoc PdfSharp Pdf Document Generation";
+        public const string NuGetTags = "MigraDoc PDFSharper Pdf Document Generation";
 #endif
     }
 }

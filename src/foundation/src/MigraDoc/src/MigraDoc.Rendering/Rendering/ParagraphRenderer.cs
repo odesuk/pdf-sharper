@@ -4,13 +4,13 @@
 using System.Diagnostics;
 using System.Text;
 using MigraDoc.DocumentObjectModel;
-using PdfSharp.Pdf;
-using PdfSharp.Drawing;
+using PDFSharper.Pdf;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.DocumentObjectModel.Shapes;
 using MigraDoc.Rendering.Extensions;
 using MigraDoc.Rendering.Resources;
-using PdfSharp.Pdf.Advanced;
+using PDFSharper.Pdf.Advanced;
 
 namespace MigraDoc.Rendering
 {

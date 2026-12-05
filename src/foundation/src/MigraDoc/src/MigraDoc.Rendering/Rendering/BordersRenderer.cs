@@ -4,7 +4,7 @@
 using System.Diagnostics;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering
 {

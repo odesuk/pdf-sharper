@@ -2,7 +2,7 @@
 // See the LICENSE file in the solution root for more information.
 
 using MigraDoc.DocumentObjectModel;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering
 {
@@ -67,7 +67,7 @@ namespace MigraDoc.Rendering
                 {
                     if (docObj is Paragraph p && p.Format.SpaceBefore > Unit.Zero)
                     {
-                        // IsFirstOnPage isn’t true for an element in _elements following a PageBreak. IsFirstOnRenderedPage is also true if the last element was a PageBreak.
+                        // IsFirstOnPage isnï¿½t true for an element in _elements following a PageBreak. IsFirstOnRenderedPage is also true if the last element was a PageBreak.
                         bool isFirstOnRenderedPage = isFirstOnPage || idx > 0 && _elements[idx - 1] is PageBreak;
                         if (isFirstOnRenderedPage)
                             p.Format.SpaceBefore = Unit.Zero;

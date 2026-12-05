@@ -1,48 +1,48 @@
-﻿# Boilerplate text
+# Boilerplate text
 
 ** UNDER CONSTRUCTION **
 
-## PDFsharp
+## PDFSharper
 
-PDFsharp project       - PDFsharp
-PDFsharp Foundation    - PDFsharp library
-MigraDoc Foundation    - MigraDoc library
+PDFSharper project       - PDFSharper
+PDFSharper Foundation    - PDFSharper library
+MigraDoc                 - MigraDoc library
 
 
 Source
 ```
-// PDFsharp - A .NET library for processing PDF
+// PDFSharper - A .NET library for processing PDF
 ```
 
 **Description**
 ```
-PDFsharp is the Open Source library for creating and modifying PDF documents using .NET. It has an easy-to-use API that allows developers to generate or modify PDF files programmatically. PDFsharp can be used for various applications, including creating reports, invoices, and other types of documents.
+PDFSharper is the Open Source library for creating and modifying PDF documents using .NET. It has an easy-to-use API that allows developers to generate or modify PDF files programmatically. PDFSharper can be used for various applications, including creating reports, invoices, and other types of documents.
 ```
 
 
-PDFsharp is a .NET library for creating and manipulating PDF documents. It provides a simple API for generating PDF documents from scratch or modifying existing ones. It can be used in a variety of applications, such as generating invoices, reports, or other types of documents.
+PDFSharper is a .NET library for creating and manipulating PDF documents. It provides a simple API for generating PDF documents from scratch or modifying existing ones. It can be used in a variety of applications, such as generating invoices, reports, or other types of documents.
 
 
 
 Stefan
-Describe PDFsharp in 3 sentences
+Describe PDFSharper in 3 sentences
 ChatGPT
-PDFsharp is a .NET library for creating and manipulating PDF documents. It provides a simple API for generating PDF documents from scratch or modifying existing ones. It can be used in a variety of applications, such as generating invoices, reports, or other types of documents.
+PDFSharper is a .NET library for creating and manipulating PDF documents. It provides a simple API for generating PDF documents from scratch or modifying existing ones. It can be used in a variety of applications, such as generating invoices, reports, or other types of documents.
 
 Thomas
-Describe PDFsharp in 3 simple sentences.
+Describe PDFSharper in 3 simple sentences.
 ChatGPT
-PDFsharp is a library for creating and modifying PDF documents using .NET. It has an easy-to-use API that allows developers to generate or modify PDF files programmatically. PDFsharp can be used for various applications, including creating reports, invoices, and other types of documents.
+PDFSharper is a library for creating and modifying PDF documents using .NET. It has an easy-to-use API that allows developers to generate or modify PDF files programmatically. PDFSharper can be used for various applications, including creating reports, invoices, and other types of documents.
 
 Stefan
-Describe PDFsharp in 3 simple sentences for women.
+Describe PDFSharper in 3 simple sentences for women.
 ChatGPT
-PDFsharp is a tool that helps you create and edit PDF documents using .NET. With its simple interface, you can easily generate or modify PDF files for a variety of purposes. Whether you need to create reports, invoices, or other types of documents, PDFsharp can help you get the job done.
+PDFSharper is a tool that helps you create and edit PDF documents using .NET. With its simple interface, you can easily generate or modify PDF files for a variety of purposes. Whether you need to create reports, invoices, or other types of documents, PDFSharper can help you get the job done.
 
 Stefan
-Describe PDFsharp in 3 sentences for software developers.
+Describe PDFSharper in 3 sentences for software developers.
 ChatGPT
-PDFsharp is a .NET library that provides an easy-to-use API for creating and manipulating PDF documents. It supports a wide range of features such as text, images, graphics, and interactive elements. With PDFsharp, developers can quickly generate or modify PDF files for various purposes in their applications.
+PDFSharper is a .NET library that provides an easy-to-use API for creating and manipulating PDF documents. It supports a wide range of features such as text, images, graphics, and interactive elements. With PDFSharper, developers can quickly generate or modify PDF files for various purposes in their applications.
 
 
 ## MigraDoc
@@ -65,18 +65,18 @@ MigraDoc is a .NET library that allows developers to create documents such as PD
 
 Note: Do not replicate information from the meta data (like "6.0.0" or "prerelease").
 
-PDFsharp:
-This is a version of PDFsharp using .NET 6.
-The package ’PdfSharp’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net6.0’ and ’netstandard2.0’.
-The packages ’PDFsharp-gdi’ and ’PDFsharp-wpf’ can be used under Windows only. The Target Frameworks are ’net6.0-windows’ and ’net472’.
-We also publish packages that contain PDFsharp plus MigraDoc.
-See the project docs site for further information:
-https://docs.pdfsharp.net/link/readme-v6.1.html
+PDFSharper:
+This is a version of PDFSharper using .NET 10.
+The package ’PDFSharper’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net10.0’ and ’netstandard2.0’.
+The packages ’PDFSharper-gdi’ and ’PDFSharper-wpf’ can be used under Windows only. The Target Frameworks are ’net10.0-windows’ and ’net472’.
+We also publish packages that contain PDFSharper plus MigraDoc.
+See the project page for further information:
+https://github.com/odesuk/pdf-sharper#readme
 
 
-PDFsharp & MigraDoc:
-This is a version of PDFsharp and MigraDoc Foundation using .NET 6.
-The package ’PDFsharp-MigraDoc’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net6.0’ and ’netstandard2.0’.
-The packages ’PDFsharp-MigraDoc-GDI’ and ’PDFsharp-MigraDoc-WPF’ can be used under Windows only. The Target Frameworks are ’net6.0-windows’ and ’net472’.
-See the project docs site for further information:
-https://docs.pdfsharp.net/link/readme-v6.1.html
+PDFSharper & MigraDoc:
+This is a version of PDFSharper and MigraDoc using .NET 10.
+The package ’PDFSharper-MigraDoc’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net10.0’ and ’netstandard2.0’.
+The packages ’PDFSharper-MigraDoc-GDI’ and ’PDFSharper-MigraDoc-WPF’ can be used under Windows only. The Target Frameworks are ’net10.0-windows’ and ’net472’.
+See the project page for further information:
+https://github.com/odesuk/pdf-sharper#readme

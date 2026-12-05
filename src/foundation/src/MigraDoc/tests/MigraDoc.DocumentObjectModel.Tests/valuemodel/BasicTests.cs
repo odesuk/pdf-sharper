@@ -52,7 +52,7 @@ namespace MigraDoc.DocumentObjectModel.Tests
     /// <summary>
     /// Low level test of document object model.
     /// </summary>
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class BasicTests
     {
         [Fact]

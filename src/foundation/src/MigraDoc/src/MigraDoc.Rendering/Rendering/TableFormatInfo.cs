@@ -3,7 +3,7 @@
 
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.DocumentObjectModel.Visitors;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 
 namespace MigraDoc.Rendering
 {

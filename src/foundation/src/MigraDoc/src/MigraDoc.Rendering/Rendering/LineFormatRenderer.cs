@@ -3,7 +3,7 @@
 
 using System.Diagnostics;
 using MigraDoc.DocumentObjectModel;
-using PdfSharp.Drawing;
+using PDFSharper.Drawing;
 using MigraDoc.DocumentObjectModel.Shapes;
 
 namespace MigraDoc.Rendering

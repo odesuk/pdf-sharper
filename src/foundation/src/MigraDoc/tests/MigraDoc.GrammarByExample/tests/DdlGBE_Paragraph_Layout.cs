@@ -2,9 +2,9 @@
 // See the LICENSE file in the solution root for more information.
 
 using MigraDoc.GrammarByExample;
-using PdfSharp.Diagnostics;
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Diagnostics;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
 
 using Xunit;
 
@@ -14,7 +14,7 @@ namespace GdiGrammarByExample
     /// Grammar by example unit test class.
     /// </summary>
     // ReSharper disable InconsistentNaming
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class DdlGBE_Paragraph_Layout : DdlGbeTestBase, IClassFixture<GbeFixture>
     {
         public DdlGBE_Paragraph_Layout(GbeFixture fixture)
@@ -37,14 +37,14 @@ namespace GdiGrammarByExample
 #endif
         {
             Skip.If(SkippableTests.SkipSlowTests());
-            if (!PdfSharp.Capabilities.Build.IsCoreBuild)
+            if (!PDFSharper.Capabilities.Build.IsCoreBuild)
             {
                 RunTest();
             }
             else
             {
                 // This test requires Wingdings font, so we set FailsafeFontResolver as fallback.
-                PdfSharpCore.ResetAll();
+                PDFSharperCore.ResetAll();
                 try
                 {
                     GlobalFontSettings.FallbackFontResolver = new FailsafeFontResolver();
@@ -52,7 +52,7 @@ namespace GdiGrammarByExample
                 }
                 finally
                 {
-                    PdfSharpCore.ResetAll();
+                    PDFSharperCore.ResetAll();
                 }
             }
         }

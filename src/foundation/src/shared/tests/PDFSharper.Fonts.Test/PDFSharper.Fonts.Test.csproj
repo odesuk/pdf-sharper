@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net472</TargetFrameworks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="TestResults\**" />
+    <EmbeddedResource Remove="TestResults\**" />
+    <None Remove="TestResults\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\..\..\..\.editorconfig" Link=".editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PDFSharper.Fonts\PDFSharper.Fonts.csproj" />
+    <ProjectReference Include="..\..\src\PDFSharper.Quality\PDFSharper.Quality.csproj" />
+    <ProjectReference Include="..\..\src\PDFSharper.System\PDFSharper.System.csproj" />
+  </ItemGroup>
+
+</Project>

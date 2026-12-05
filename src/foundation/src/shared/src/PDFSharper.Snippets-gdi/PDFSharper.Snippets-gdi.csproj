@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>PDFSharper.Snippets</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <DefineConstants>TRACE;GDI</DefineConstants>
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\..\..\..\StrongnameKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\PDFSharper.Snippets\Drawing\brushes\BrushTypes.cs" Link="Drawing\brushes\BrushTypes.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\clipping\ClippingMisc.cs" Link="Drawing\clipping\ClippingMisc.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\colors\ColorsCmyk.cs" Link="Drawing\colors\ColorsCmyk.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\colors\ColorsRgb.cs" Link="Drawing\colors\ColorsRgb.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\graphics\GraphicsFromImage.cs" Link="Drawing\graphics\GraphicsFromImage.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\graphics\GraphicsUnitBase.cs" Link="Drawing\graphics\GraphicsUnitBase.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\graphics\GraphicsUnitDownwards.cs" Link="Drawing\graphics\GraphicsUnitDownwards.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\graphics\GraphicsUnitUpwards.cs" Link="Drawing\graphics\GraphicsUnitUpwards.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\images\ImageHelper.cs" Link="Drawing\images\ImageHelper.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\images\ImagesBmp.cs" Link="Drawing\images\ImagesBmp.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\images\ImagesGif.cs" Link="Drawing\images\ImagesGif.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\images\ImagesJpeg.cs" Link="Drawing\images\ImagesJpeg.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\images\ImagesMisc.cs" Link="Drawing\images\ImagesMisc.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\images\ImagesPng.cs" Link="Drawing\images\ImagesPng.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\lines\LineStyle.cs" Link="Drawing\lines\LineStyle.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\lines\LineTestsNew.cs" Link="Drawing\lines\LineTestsNew.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\lines\LineTypes.cs" Link="Drawing\lines\LineTypes.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\paths\PathCurves.cs" Link="Drawing\paths\PathCurves.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\paths\PathFigures.cs" Link="Drawing\paths\PathFigures.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\paths\PathMisc.cs" Link="Drawing\paths\PathMisc.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\paths\PathShapes.cs" Link="Drawing\paths\PathShapes.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\paths\PathText.cs" Link="Drawing\paths\PathText.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\paths\PathWpf.cs" Link="Drawing\paths\PathWpf.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\shapes\ShapeTypes.cs" Link="Drawing\shapes\ShapeTypes.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\Surrogates.cs" Link="Drawing\text\Surrogates.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\SymbolFonts.cs" Link="Drawing\text\SymbolFonts.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\TextAlignmentCenter.cs" Link="Drawing\text\TextAlignmentCenter.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\TextAlignmentLeft.cs" Link="Drawing\text\TextAlignmentLeft.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\TextAlignmentRight.cs" Link="Drawing\text\TextAlignmentRight.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\TextMeasure.cs" Link="Drawing\text\TextMeasure.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\text\TextMisc.cs" Link="Drawing\text\TextMisc.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\transformation\TransformationMisc.cs" Link="Drawing\transformation\TransformationMisc.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\transformation\TransformationText.cs" Link="Drawing\transformation\TransformationText.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\transformation\TransformationXForms.cs" Link="Drawing\transformation\TransformationXForms.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Drawing\transformation\TransformationXImages.cs" Link="Drawing\transformation\TransformationXImages.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\encoding\FontAnsiEncoding.cs" Link="Font\encoding\FontAnsiEncoding.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\ExoticFontResolverSnippet.cs" Link="Font\fontresolving\ExoticFontResolverSnippet.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\ExoticFontsDataHelper.cs" Link="Font\fontresolving\ExoticFontsDataHelper.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\ExoticFontsFontResolver.cs" Link="Font\fontresolving\ExoticFontsFontResolver.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\FailsafeFontResolver.cs" Link="Font\fontresolving\FailsafeFontResolver.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\FontResolver.cs" Link="Font\fontresolving\FontResolver.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\SegoeWpFontResolver.cs" Link="Font\fontresolving\SegoeWpFontResolver.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\fontresolving\SomeTestFontResolvers.cs" Link="Font\fontresolving\SomeTestFontResolvers.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\metrics\FontMetrics.cs" Link="Font\metrics\FontMetrics.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\selection\ChineseFont.cs" Link="Font\selection\ChineseFont.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\selection\DefaultConstructionSnippets.cs" Link="Font\selection\DefaultConstructionSnippets.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\selection\FontStyles.cs" Link="Font\selection\FontStyles.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\selection\HelloWorldSnippets.cs" Link="Font\selection\HelloWorldSnippets.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\selection\PrivateFontCollectionSnippets.cs" Link="Font\selection\PrivateFontCollectionSnippets.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Font\selection\SimpleFont.cs" Link="Font\selection\SimpleFont.cs" />
+    <Compile Include="..\PDFSharper.Snippets\IO\creation\PdfFileCreator.cs" Link="IO\creation\PdfFileCreator.cs" />
+    <Compile Include="..\PDFSharper.Snippets\IO\security\Passwords.cs" Link="IO\security\Passwords.cs" />
+    <Compile Include="..\PDFSharper.Snippets\Pdf\annotations\LinkAnnotations.cs" Link="Pdf\annotations\LinkAnnotations.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\..\..\..\assets\pdfsharp-6.x\fonts\SampleFonts\Oblivious.ttf" Link="assets\fonts\Oblivious.ttf" />
+    <EmbeddedResource Include="..\..\..\..\..\..\assets\pdfsharp-6.x\fonts\SampleFonts\xfiles.ttf" Link="assets\fonts\xfiles.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper-gdi\PDFSharper-gdi.csproj" />
+    <ProjectReference Include="..\PDFSharper.Quality-gdi\PDFSharper.Quality-gdi.csproj" />
+    <ProjectReference Include="..\PDFSharper.WPFonts\PDFSharper.WPFonts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="assets\fonts\" />
+    <Folder Include="assets\images\" />
+    <Folder Include="assets\PDFs\" />
+  </ItemGroup>
+
+  <!--<ItemGroup>
+    <None Include="..\PDFSharper.Snippets\assets\fonts\LICENSE.md" Link="assets\fonts\LICENSE.md" />
+  </ItemGroup>-->
+
+</Project>

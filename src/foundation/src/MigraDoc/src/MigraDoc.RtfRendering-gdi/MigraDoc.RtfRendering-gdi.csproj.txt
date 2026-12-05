@@ -282,13 +282,13 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp-gdi\PdfSharp-gdi.csproj">
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper-gdi\PDFSharper-gdi.csproj">
       <Project>{5384ce57-1f94-4d22-860d-2e9c1ac12ddf}</Project>
-      <Name>PdfSharp-gdi</Name>
+      <Name>PDFSharper-gdi</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\PDFsharp\src\PdfSharp.Charting-gdi\PdfSharp.Charting-gdi.csproj">
+    <ProjectReference Include="..\..\..\PDFSharper\src\PDFSharper.Charting-gdi\PDFSharper.Charting-gdi.csproj">
       <Project>{cfdb7d46-ea8d-47de-b10a-9e755a1b48ba}</Project>
-      <Name>PdfSharp.Charting-gdi</Name>
+      <Name>PDFSharper.Charting-gdi</Name>
     </ProjectReference>
     <ProjectReference Include="..\MigraDoc.DocumentObjectModel-gdi\MigraDoc.DocumentObjectModel-gdi.csproj">
       <Project>{4666abf3-efe5-49bd-b2e8-9e04f5949145}</Project>

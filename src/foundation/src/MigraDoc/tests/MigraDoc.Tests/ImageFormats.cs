@@ -2,17 +2,17 @@
 // See the LICENSE file in the solution root for more information.
 
 using System.Runtime.InteropServices;
-using PdfSharp.Pdf.IO;
-using PdfSharp.TestHelper;
-using PdfSharp.Pdf;
-using PdfSharp.Quality;
+using PDFSharper.Pdf.IO;
+using PDFSharper.TestHelper;
+using PDFSharper.Pdf;
+using PDFSharper.Quality;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.Rendering;
 using Xunit;
 #if CORE
-using PdfSharp.Fonts;
-using PdfSharp.Snippets.Font;
+using PDFSharper.Fonts;
+using PDFSharper.Snippets.Font;
 #endif
 #if WPF
 using System.IO;
@@ -20,7 +20,7 @@ using System.IO;
 
 namespace MigraDoc.Tests
 {
-    [Collection("PDFsharp")]
+    [Collection("PDFSharper")]
     public class ImageFormats
     {
         [Fact]

@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-windows;net472</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>PDFSharper.Features</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <DefineConstants>WPF</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\tools\src\PDFSharper.TestHelper-wpf\PDFSharper.TestHelper-wpf.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.Quality-wpf\PDFSharper.Quality-wpf.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.Snippets-wpf\PDFSharper.Snippets-wpf.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.WPFonts\PDFSharper.WPFonts.csproj" />
+    <ProjectReference Include="..\..\src\PDFSharper-wpf\PDFSharper-wpf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\PDFSharper.Features\Drawing\graphics\GraphicsFromImage.cs" Link="Drawing\graphics\GraphicsFromImage.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\graphics\GraphicsUnit.cs" Link="Drawing\graphics\GraphicsUnit.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\lines\Lines1.cs" Link="Drawing\lines\Lines1.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\paths\Paths.cs" Link="Drawing\paths\Paths.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\shapes\RoundedRectangles.cs" Link="Drawing\shapes\RoundedRectangles.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\text\AutoFontEncoding.cs" Link="Drawing\text\AutoFontEncoding.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\text\NotoSans.cs" Link="Drawing\text\NotoSans.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\text\SurrogateChars.cs" Link="Drawing\text\SurrogateChars.cs" />
+    <Compile Include="..\PDFSharper.Features\Drawing\text\SymbolFonts.cs" Link="Drawing\text\SymbolFonts.cs" />
+    <Compile Include="..\PDFSharper.Features\Font\encoding\Encodings.cs" Link="Font\encoding\Encodings.cs" />
+    <Compile Include="..\PDFSharper.Features\Font\FontResolving.cs" Link="Font\FontResolving.cs" />
+    <Compile Include="..\PDFSharper.Features\Font\FontSelection.cs" Link="Font\FontSelection.cs" />
+    <Compile Include="..\PDFSharper.Features\Font\RenderInstalledFonts.cs" Link="Font\RenderInstalledFonts.cs" />
+    <Compile Include="..\PDFSharper.Features\Font\RotisWinAnsiTester.cs" Link="Font\RotisWinAnsiTester.cs" />
+    <Compile Include="..\PDFSharper.Features\IO\Info.cs" Link="IO\Info.cs" />
+    <Compile Include="..\PDFSharper.Features\IO\LargePdfFiles.cs" Link="IO\LargePdfFiles.cs" />
+    <Compile Include="..\PDFSharper.Features\IO\ObjectStreams.cs" Link="IO\ObjectStreams.cs" />
+    <Compile Include="..\PDFSharper.Features\PDFSharperFeatures.cs" Link="PDFSharperFeatures.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\..\..\..\assets\pdfsharp-6.x\fonts\SampleFonts\Oblivious.ttf" Link="assets\fonts\Oblivious.ttf" />
+    <EmbeddedResource Include="..\..\..\..\..\..\assets\pdfsharp-6.x\fonts\SampleFonts\xfiles.ttf" Link="assets\fonts\xfiles.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="assets\fonts\" />
+    <Folder Include="assets\images\" />
+    <Folder Include="assets\PDFs\" />
+  </ItemGroup>
+
+</Project>

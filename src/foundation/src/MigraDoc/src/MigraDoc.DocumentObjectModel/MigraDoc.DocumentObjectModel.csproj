@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0;netstandard2.0;net472</TargetFrameworks>
+    <TargetFrameworks>net10.0;netstandard2.0;net472</TargetFrameworks>
     <RootNamespace>MigraDoc</RootNamespace>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\..\..\..\..\StrongnameKey.snk</AssemblyOriginatorKeyFile>
@@ -32,7 +32,7 @@
   </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="..\..\..\..\..\foundation\src\shared\src\PdfSharp.System\System\CompilerServices.cs" Link="CompilerServices.cs" />
+        <Compile Include="..\..\..\..\..\foundation\src\shared\src\PDFSharper.System\System\CompilerServices.cs" Link="CompilerServices.cs" />
     </ItemGroup>
 
     <ItemGroup>
@@ -41,7 +41,7 @@
   </ItemGroup>
 
   <!--<ItemGroup>
-    <Compile Include="..\..\..\PDFsharp\src\PdfSharp\Internal\LogMessages.cs" Link="DocumentObjectModel.Internals\LogMessages.cs" />
+    <Compile Include="..\..\..\PDFSharper\src\PDFSharper\Internal\LogMessages.cs" Link="DocumentObjectModel.Internals\LogMessages.cs" />
   </ItemGroup>-->
 
   <ItemGroup>
@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\shared\src\PdfSharp.System\PdfSharp.System.csproj" />
+    <ProjectReference Include="..\..\..\shared\src\PDFSharper.System\PDFSharper.System.csproj" />
   </ItemGroup>
 
   <ItemGroup>

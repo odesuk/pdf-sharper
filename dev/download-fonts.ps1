@@ -3,7 +3,7 @@ Exit
 
 # Downloads assets.
 
-# This file downloads assets required to compile the PDFsharp/MigraDoc source codes.
+# This file downloads assets required to compile the PDFSharper/MigraDoc source codes.
 # This file runs under PowerShell Core 7.0 or higher.
 
 #Requires -Version 7

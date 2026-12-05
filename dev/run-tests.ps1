@@ -1,10 +1,10 @@
-﻿<#
+<#
 .SYNOPSIS
     This script runs 'dotnet test' in all available environments for the solution found in the script’s root parent folder.
 
 .DESCRIPTION
     The script builds the solution located in the script’s root parent folder and runs 'dotnet test' for all libraries to test, that are found via its projects.
-    These tests are run in the following environment, as far as available: Windows with net6, Windows with net472 and Linux/WSL (net6).
+    These tests are run in the following environment, as far as available: Windows with net10, Windows with net472 and Linux/WSL (net10).
     For each environment libraries not to be run (like WPF in Linux or Linux-targeting DLLs in Windows) are excluded from testing.
     The test results are displayed in tables per library / code base comparing the test results in the different environments.
 
@@ -15,7 +15,7 @@
     Specifies whether the build of the solution shall be skipped. $False is the default.
 
 .PARAMETER RunAllTests
-    Specifies whether to run even the slow tests, whose execution can be managed via PDFsharpTests environment variable. $False is the default.
+    Specifies whether to run even the slow tests, whose execution can be managed via PDFSharperTests environment variable. $False is the default.
 
     Possible test results are:
     --------------------------
@@ -50,8 +50,8 @@
     Changing the script:
     --------------------
 
-    The master version of this script is maintained in the PDFsharp repository. Copies may be distributed to other repositories.
-    If changes to the script are needed, implement them in the PDFsharp repository and update all copies of the script in other repositories.
+    The master version of this script is maintained in the PDFSharper repository. Copies may be distributed to other repositories.
+    If changes to the script are needed, implement them in the PDFSharper repository and update all copies of the script in other repositories.
 #>
 
 <#
@@ -72,7 +72,7 @@ $script:SystemNameWindows = "Windows"
 $script:SystemNameLinux = "Linux"
 $script:SystemNameWsl = "WSL"
 $script:NetName472 = "net472"
-$script:NetName6 = "net6"
+$script:NetNameModern = "net10"
 
 
 $script:Solution
@@ -181,14 +181,14 @@ function InitializeScript()
 
     if ($script:RunAllTests)
     {
-        $env:PDFsharpTests = "runalltests"
-        $script:EnvironmentForHostedWsl = "PDFsharpTests=runalltests"
+        $env:PDFSharperTests = "runalltests"
+        $script:EnvironmentForHostedWsl = "PDFSharperTests=runalltests"
         Write-Host "Running all tests of solution."
     }
     else
     {
-        $env:PDFsharpTests = $null
-        $script:EnvironmentForHostedWsl = "PDFsharpTests=$null"
+        $env:PDFSharperTests = $null
+        $script:EnvironmentForHostedWsl = "PDFSharperTests=$null"
         Write-Host "Skipping slow tests of solution."
     }
     Write-Host
@@ -233,7 +233,7 @@ function LoadTestDllInfos()
     $testDllInfos = $dllInfos | Where-Object { $_.IsTestDll }
 
     # Test-HACK: Only include explicit projects.
-    #$testDllInfos = $testDllInfos | Where-Object {$_.DllFileName.EndsWith("PdfSharp.Tests.dll", "OrdinalIgnoreCase") -or $_.DllFileName.EndsWith("Shared.Tests.dll", "OrdinalIgnoreCase")}
+    #$testDllInfos = $testDllInfos | Where-Object {$_.DllFileName.EndsWith("PDFSharper.Tests.dll", "OrdinalIgnoreCase") -or $_.DllFileName.EndsWith("Shared.Tests.dll", "OrdinalIgnoreCase")}
 
     # Set $script:TestDllInfosWindows list if running on Windows host.
     if ($script:RunOnWindowsHost)
@@ -527,14 +527,14 @@ function RunTestsForSystem($testDllInfos, $systemName, $isHostedWsl)
 # Gets the name of the environment for the given system and framework.
 function GetEnvironmentName($systemName, $targetFramework)
 {
-    # HACK: Some projects use net7.0 instead of net6.0, but we don’t want to differentiate this in the environment names which define the test result columns.
-    if ($targetFramework.Contains("net6") -or $targetFramework.Contains("net7"))
-    {
-        $frameworkName = $script:NetName6
-    }
-    elseif ($targetFramework.Contains("net472"))
+    # HACK: Modern .NET target frameworks share one result column, so we don’t differentiate them in the environment names.
+    if ($targetFramework.Contains("net472"))
     {
         $frameworkName = $script:NetName472
+    }
+    elseif ($targetFramework -match "^net\d+(\.\d+)?")
+    {
+        $frameworkName = $script:NetNameModern
     }
     else
     {
@@ -544,9 +544,9 @@ function GetEnvironmentName($systemName, $targetFramework)
     # HACK: For Linux the frameworkName shall not be shown.
     if ($systemName -eq $script:SystemNameCurrentLinux)
     {
-        if ($frameworkName -ne "net6")
+        if ($frameworkName -ne "net10")
         {
-            Write-Error ("For Linux there’s only one column supported for net6 by test script.")
+            Write-Error ("For Linux there’s only one column supported for net10 by test script.")
         }
         return "$systemName"
     }
@@ -591,9 +591,9 @@ function LoadAndShowTestResults()
     Write-Host "==================================================" -ForegroundColor Green
 
     # Environment names to be displayed in separate columns.
-    $environmentNameWindowsNet6 = GetEnvironmentName $script:SystemNameWindows $script:NetName6
+    $environmentNameWindowsNet6 = GetEnvironmentName $script:SystemNameWindows $script:NetNameModern
     $environmentNameWindowsNet472 = GetEnvironmentName $script:SystemNameWindows $script:NetName472
-    $environmentNameLinuxNet6 = GetEnvironmentName $script:SystemNameCurrentLinux $script:NetName6
+    $environmentNameLinuxNet6 = GetEnvironmentName $script:SystemNameCurrentLinux $script:NetNameModern
 
     $environmentNames = @($environmentNameWindowsNet6, $environmentNameWindowsNet472, $environmentNameLinuxNet6)
 

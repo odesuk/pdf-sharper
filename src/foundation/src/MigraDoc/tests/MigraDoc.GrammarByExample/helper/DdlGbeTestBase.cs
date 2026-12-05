@@ -8,10 +8,10 @@ using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 #endif
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.GrammarByExample;
-using PdfSharp.Fonts;
-using PdfSharp.Quality;
+using PDFSharper.Fonts;
+using PDFSharper.Quality;
 #if CORE
-using PdfSharp.Snippets.Font;
+using PDFSharper.Snippets.Font;
 #endif
 using Xunit;
 
@@ -94,7 +94,7 @@ namespace GdiGrammarByExample
 #if GDI || WPF
             var style = document.Styles[Style.DefaultParagraphName];
             // Verdana was the default style until about 2012 or so.
-            // Since all reference documents created with PDFsharp 1.40 or earlier use Verdana, we change the default to Verdana here for all DLL snippets.
+            // Since all reference documents created with PDFSharper 1.40 or earlier use Verdana, we change the default to Verdana here for all DLL snippets.
             Debug.Assert(style != null, nameof(style) + " != null");
             style!.Font.Name = "Verdana";
 #endif
@@ -102,7 +102,7 @@ namespace GdiGrammarByExample
             // Note: CORE uses SnippetsFontResolver and all required fonts should be available.
             var style = document.Styles[Style.DefaultParagraphName];
             Debug.Assert(style != null, nameof(style) + " != null");
-            // Since all reference documents created with PDFsharp 1.40 or earlier use Verdana, we change the default to Verdana here for all DLL snippets.
+            // Since all reference documents created with PDFSharper 1.40 or earlier use Verdana, we change the default to Verdana here for all DLL snippets.
             style!.Font.Name = "Verdana";
 #endif
         }
