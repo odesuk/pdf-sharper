@@ -5,6 +5,15 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: Version to publish, such as 6.1.2
+        required: true
+        type: string
+      source_ref:
+        description: Tag that contains the source to publish, such as v6.1.2
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,6 +27,7 @@ jobs:
       uses: actions/checkout@v7
       with:
         fetch-depth: 0
+        ref: ${{ inputs.source_ref || github.ref }}
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
@@ -27,6 +37,9 @@ jobs:
       shell: pwsh
     - name: Build, test and pack
       shell: pwsh
+      env:
+        RELEASE_VERSION: ${{ inputs.release_version }}
+        RELEASE_SOURCE_REF: ${{ inputs.source_ref }}
       run: |
         # The release job runs on a detached HEAD at the tag, which GitVersion cannot
         # map to a branch: it reports the version as a "tags/vX.Y.Z" pre-release build
@@ -36,10 +49,12 @@ jobs:
         # and a target-level PropertyGroup does override a -p: global property. So the
         # version arguments alone are not enough: UpdateVersionProperties=false stops
         # GitVersion from writing those properties and leaves the values we pass intact.
-        $version = $null
-        if ($env:GITHUB_REF -like 'refs/tags/v*') { $version = $env:GITHUB_REF.Substring('refs/tags/v'.Length) }
+        $version = $env:RELEASE_VERSION
+        if (-not $version -and $env:GITHUB_REF -like 'refs/tags/v*') { $version = $env:GITHUB_REF.Substring('refs/tags/v'.Length) }
         $versionArgs = @()
         if ($version) {
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$') { throw "Invalid release version: $version" }
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:RELEASE_SOURCE_REF -ne "v$version") { throw "Source ref must match release version: v$version" }
           Write-Host "Release version from tag: $version"
           $versionArgs = @(
             "-p:UpdateVersionProperties=false",
