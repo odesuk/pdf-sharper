@@ -28,7 +28,28 @@ jobs:
     - name: Build, test and pack
       shell: pwsh
       run: |
-        dotnet build PDFSharper.sln -c Release
+        # The release job runs on a detached HEAD at the tag, which GitVersion cannot
+        # map to a branch: it reports the version as a "tags/vX.Y.Z" pre-release build
+        # (e.g. 6.1.3-tags-v6-1-2.1). Derive the version from the tag instead.
+        #
+        # GitVersion's GetVersion target assigns Version/PackageVersion inside a target,
+        # and a target-level PropertyGroup does override a -p: global property. So the
+        # version arguments alone are not enough: UpdateVersionProperties=false stops
+        # GitVersion from writing those properties and leaves the values we pass intact.
+        $version = $null
+        if ($env:GITHUB_REF -like 'refs/tags/v*') { $version = $env:GITHUB_REF.Substring('refs/tags/v'.Length) }
+        $versionArgs = @()
+        if ($version) {
+          Write-Host "Release version from tag: $version"
+          $versionArgs = @(
+            "-p:UpdateVersionProperties=false",
+            "-p:Version=$version",
+            "-p:PackageVersion=$version"
+          )
+        } else {
+          Write-Host "No release tag; using the GitVersion-derived version."
+        }
+        dotnet build PDFSharper.sln -c Release @versionArgs
         if ($LASTEXITCODE -ne 0) { throw "Build failed" }
         dotnet test src/foundation/src/PDFSharper/tests/PDFSharper.Tests/PDFSharper.Tests.csproj -c Release -f net10.0
         if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
@@ -41,7 +62,7 @@ jobs:
           "src/foundation/nuget/src/MigraDoc.NuGet-wpf/MigraDoc.NuGet-wpf.csproj"
         )
         foreach ($project in $projects) {
-          dotnet pack $project -c Release --no-build -o artifacts
+          dotnet pack $project -c Release --no-build -o artifacts @versionArgs
           if ($LASTEXITCODE -ne 0) { throw "Pack failed for $project" }
         }
     - name: NuGet login (OIDC -> temporary API key)
