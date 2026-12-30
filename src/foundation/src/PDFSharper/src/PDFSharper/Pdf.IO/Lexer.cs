@@ -136,7 +136,7 @@ namespace PDFSharper.Pdf.IO
                     return Symbol = ScanKeyword();
 
                 case 'R':
-                    Debug.Assert(false, "'R' should not be parsed anymore.");
+                    // Only malformed input gets here; the parser rejects the symbol.
                     // Note: "case 'R':" is not scanned, because it is only used in an object reference.
                     // And object references are now parsed the 'compound symbol' ObjRef.
                     ScanNextChar(true);
