@@ -650,6 +650,8 @@ namespace PDFSharper.Pdf.IO
                     ScanNextChar(true);
                     break;
                 }
+                if (_currChar == Chars.EOF)
+                    ParserDiagnostics.ThrowParserException("Unexpected end of file in hex string."); // TODO L10N using PSSR.
 
                 var hex = _currChar switch
                 {
