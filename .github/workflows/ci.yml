@@ -28,7 +28,10 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: '10.0.x'
+        dotnet-version: |
+          8.0.x
+          10.0.x
+          11.0.x
     - name: Download test assets
       run: ./dev/download-assets.ps1
       shell: pwsh
@@ -36,5 +39,9 @@ jobs:
       run: dotnet build src/foundation/src/PDFSharper/src/PDFSharper/PDFSharper.csproj -c Release
       shell: pwsh
     - name: Test core library
-      run: dotnet test src/foundation/src/PDFSharper/tests/PDFSharper.Tests/PDFSharper.Tests.csproj -c Release -f net10.0
+      run: |
+        foreach ($tfm in 'net8.0', 'net10.0', 'net11.0') {
+          dotnet test src/foundation/src/PDFSharper/tests/PDFSharper.Tests/PDFSharper.Tests.csproj -c Release -f $tfm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
       shell: pwsh
