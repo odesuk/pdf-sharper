@@ -825,18 +825,6 @@ namespace PDFSharper.Pdf.IO
             return Symbol.Eof;
         }
 
-        /// <summary>
-        /// Reads the object ID and the generation and sets it into the specified object.
-        /// </summary>
-        void ReadObjectID(PdfObject? obj)
-        {
-            int objectNumber = ReadInteger();
-            int generationNumber = ReadInteger();
-            ReadSymbol(Symbol.Obj);
-            if (obj != null)
-                obj.SetObjectID(objectNumber, generationNumber);
-        }
-
         PdfItem ReadReference(PdfReference iref, bool includeReferences)
         {
             // Should not come here anymore.
@@ -880,18 +868,6 @@ namespace PDFSharper.Pdf.IO
                 Debug.Assert(false, "ReadInteger founds a long integer.");
             }
 
-            if (symbol == Symbol.R)
-            {
-                Debug.Assert(false, "Should not come here.");
-
-                SizeType position = _lexer.Position;
-                //        MoveToObject(lexer.Token);
-                ReadObjectID(null);
-                int n = ReadInteger();
-                ReadSymbol(Symbol.EndObj);
-                _lexer.Position = position;
-                return n;
-            }
             ParserDiagnostics.HandleUnexpectedToken(_lexer.Token, _lexer.DumpNeighborhoodOfPosition());
             return 0;
         }
