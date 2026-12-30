@@ -9,6 +9,7 @@ using PDFSharper.TestHelper;
 using PDFSharper.Quality;
 using MigraDoc.DocumentObjectModel.Fields;
 using MigraDoc.DocumentObjectModel.Shapes;
+using MigraDoc.DocumentObjectModel.Visitors;
 using MigraDoc.Rendering;
 using Xunit;
 using FluentAssertions;
@@ -589,6 +590,35 @@ namespace MigraDoc.DocumentObjectModel.Tests
                 streamEnumerator.Text.MoveAndGetNext(x => x.Text == newLineWord, true, out textInfo).Should().BeTrue();
                 offset = lastY - textInfo!.Y;
                 offset.Should().BeApproximately(usualOffset, offsetPrecision);
+            }
+        }
+
+        [Fact]
+        public void Test_Flatten_Multi_Line_Paragraph()
+        {
+            var document = new Document();
+            var paragraph = document.AddSection().AddParagraph("a -5.5\nb-c\t");
+            var bookmark = paragraph.AddBookmark("bookmark", false);
+            paragraph.AddText("d\u00ADe\u200Bf ");
+            paragraph.AddFormattedText("g h");
+
+            var visitor = new PdfFlattenVisitor();
+            for (var i = 0; i < 2; i++) // Flattening an already flattened paragraph must not change it.
+            {
+                visitor.Visit(document);
+
+                static string? Describe(DocumentObject? element) => element switch
+                {
+                    Text text => text.Content,
+                    Character character => character.SymbolName.ToString(),
+                    _ => element?.GetType().Name
+                };
+                paragraph.Elements.Select(Describe).Should().Equal("a", " ", "-5.5", "LineBreak", "b-", "c", "Tab",
+                    "BookmarkField", "d", "\u00AD", "e", "f", " ", "FormattedText");
+                paragraph.Elements.Should().Contain(bookmark);
+                paragraph.Elements.Should().OnlyContain(element => element!.Parent == paragraph.Elements && element.Document == document);
+                var formattedText = (FormattedText)paragraph.Elements.LastObject!;
+                formattedText.Elements.Select(Describe).Should().Equal("g", " ", "h");
             }
         }
     }

@@ -889,8 +889,8 @@ namespace MigraDoc.Rendering
                 var cell = resultRow[idx];
                 if (resultRowIndex + cell.MergeDown == row)
                 {
-                    // We need a result that is in _mergedCells.
-                    if (!_mergedCells.Contains(cell))
+                    // We need a result that is in _mergedCells. _formattedCells has exactly these cells as keys and needs no linear search.
+                    if (!_formattedCells.ContainsKey(cell))
                         continue;
 #if DEBUG
                     // Does it matter which cell we return??? 2023-03-08 Yes, we need a result that is in _mergedCells.

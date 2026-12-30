@@ -75,24 +75,21 @@ namespace MigraDoc.DocumentObjectModel.Visitors
             var decimalSeparator = culture.NumberFormat.NumberDecimalSeparator;
             var decimalSeparatorLength = decimalSeparator.Length;
             
-            List<int> textIndices = new List<int>();
-            if (elements is ParagraphElements)
-            {
-                for (int idx = 0; idx < elements.Count; ++idx)
-                {
-                    if (elements[idx] is Text)
-                        textIndices.Add(idx);
-                }
-            }
+            if (elements is not ParagraphElements)
+                return;
 
-            int[] indices = textIndices.ToArray();
-
-            int insertedObjects = 0;
+            // Collect all elements in a new list, because inserting every word into the existing list is slow for paragraphs with many elements.
+            var newElements = new List<DocumentObject?>();
             var currentString = new StringBuilder();
-            foreach (int idx in indices)
+            foreach (var element in elements)
             {
-                Text? text = elements[idx + insertedObjects] as Text;
-                string content = text?.Content ?? "";
+                if (element is not Text text)
+                {
+                    newElements.Add(element);
+                    continue;
+                }
+
+                string content = text.Content;
                 currentString.Clear();
                 for (var chIdx = 0; chIdx < content.Length; chIdx++)
                 {
@@ -106,12 +103,10 @@ namespace MigraDoc.DocumentObjectModel.Visitors
                         case '\t':
                             if (currentString.Length > 0)
                             {
-                                elements.InsertObject(idx + insertedObjects, new Text(currentString.ToString()));
-                                ++insertedObjects;
+                                newElements.Add(new Text(currentString.ToString()));
                                 currentString.Clear();
                             }
-                            elements.InsertObject(idx + insertedObjects, new Text(" "));
-                            ++insertedObjects;
+                            newElements.Add(new Text(" "));
                             break;
 
                         case '-': // minus.
@@ -141,8 +136,7 @@ namespace MigraDoc.DocumentObjectModel.Visitors
                             // Only start new Text if minus is not a sign, because numbers like "-5.5" have to be stored in one Text for correct DecimalTab alignment.
                             if (!isSign)
                             {
-                                elements.InsertObject(idx + insertedObjects, new Text(currentString.ToString()));
-                                ++insertedObjects;
+                                newElements.Add(new Text(currentString.ToString()));
                                 currentString.Clear();
                             }
                             break;
@@ -152,8 +146,7 @@ namespace MigraDoc.DocumentObjectModel.Visitors
                         case '\u200C': // zero width non-joiner.
                             if (currentString.Length > 0)
                             {
-                                elements.InsertObject(idx + insertedObjects, new Text(currentString.ToString()));
-                                ++insertedObjects;
+                                newElements.Add(new Text(currentString.ToString()));
                                 currentString.Clear();
                             }
                             break;
@@ -161,12 +154,10 @@ namespace MigraDoc.DocumentObjectModel.Visitors
                         case '\u00AD': // soft hyphen.
                             if (currentString.Length > 0)
                             {
-                                elements.InsertObject(idx + insertedObjects, new Text(currentString.ToString()));
-                                ++insertedObjects;
+                                newElements.Add(new Text(currentString.ToString()));
                                 currentString.Clear();
                             }
-                            elements.InsertObject(idx + insertedObjects, new Text("\u00AD"));
-                            ++insertedObjects;
+                            newElements.Add(new Text("\u00AD"));
                             //currentString = "";
                             break;
 
@@ -177,12 +168,10 @@ namespace MigraDoc.DocumentObjectModel.Visitors
                 }
                 if (currentString.Length > 0)
                 {
-                    elements.InsertObject(idx + insertedObjects, new Text(currentString.ToString()));
-                    ++insertedObjects;
+                    newElements.Add(new Text(currentString.ToString()));
                 }
-                elements.RemoveObjectAt(idx + insertedObjects);
-                --insertedObjects;
             }
+            elements.ReplaceElements(newElements);
         }
 
         internal override void VisitFormattedText(FormattedText formattedText)
