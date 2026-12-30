@@ -564,6 +564,28 @@ namespace MigraDoc.DocumentObjectModel.Tests
             RightWidth(4, 1).Should().Be(2);
         }
 
+        [Fact]
+        public void Test_Row_Index_After_Insert_Remove_And_Clear()
+        {
+            var table = CreateTableWithIndexedCells(1, 6);
+            var rows = table.Rows.Cast<Row>().ToList();
+
+            var newRow = new Row();
+            table.Rows.InsertObject(0, newRow);
+            newRow.Index.Should().Be(0);
+            rows.Select(r => r.Index).Should().Equal(1, 2, 3, 4, 5, 6);
+
+            table.Rows.RemoveObjectAt(3); // Removes rows[2].
+            table.Rows.Cast<Row>().Select(r => r.Index).Should().Equal(0, 1, 2, 3, 4, 5);
+            table.Rows.Cast<Row>().Should().Equal(newRow, rows[0], rows[1], rows[3], rows[4], rows[5]);
+            table[4, 0].Should().BeSameAs(rows[4].Cells[0]);
+            table[4, 0].Row.Index.Should().Be(4);
+
+            table.Rows.Clear();
+            table.Rows.Count.Should().Be(0);
+            table.AddRow().Index.Should().Be(0);
+        }
+
         static Table CreateTableWithIndexedCells(int columns, int rows)
         {
             var table = new Document().AddSection().AddTable();

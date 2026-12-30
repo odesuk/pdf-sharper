@@ -90,7 +90,7 @@ namespace MigraDoc.DocumentObjectModel
                 var obj = (DocumentObject)((IList<DocumentObject?>)this)[idx]!;
                 obj.ResetCachedValues();
                 if (obj is Row row)
-                    UpdateRowCachedValues(row);
+                    UpdateRowCachedValues(row, idx);
             }
 
             // Now clear the list.
@@ -110,7 +110,7 @@ namespace MigraDoc.DocumentObjectModel
             {
                 var obj = ((IList<DocumentObject?>)this)[idx]!;
                 if (obj is Row row)
-                    UpdateRowCachedValues(row);
+                    UpdateRowCachedValues(row, idx);
                 obj.ResetCachedValues();
             }
         }
@@ -161,7 +161,7 @@ namespace MigraDoc.DocumentObjectModel
             {
                 var obj = (DocumentObject)((IList<DocumentObject?>)this)[idx]!;
                 if (obj is Row row)
-                    UpdateRowCachedValues(row);
+                    UpdateRowCachedValues(row, idx);
                 obj.ResetCachedValues();
             }
         }
@@ -175,43 +175,21 @@ namespace MigraDoc.DocumentObjectModel
             _elements.Add(value);
 
             if (value is Row row)
-                UpdateRowCachedValues(row, true);
+            {
+                UpdateRowCachedValues(row, _elements.Count - 1);
+                row.ResetCachedValues();
+            }
         }
 
         /// <summary>
-        /// Calculate some properties of the Row object when the Rows collection has inserts or removes.
+        /// Updates the index of the Row object when the Rows collection has inserts or removes.
         /// </summary>
-        static void UpdateRowCachedValues(Row row, bool reset = false)
+        static void UpdateRowCachedValues(Row row, int index)
         {
-            if (row.Parent is Rows rws)
-            {
-                if (reset)
-                {
-                    // Called from AddRow: Calculate index without loop.
-                    var idx = rws.Count - 1;
-                    row.Values.Index = idx;
-                    row.ResetIndex(idx);
-                }
-                else
-                {
-                    // Called from Clear, InsertObject, or RemoveObjectAt: use a loop.
-                    for (int i = 0; i < rws.Count; ++i)
-                    {
-                        if (row == rws[i])
-                        {
-                            row.Values.Index = i;
-                            row.ResetIndex(i);
-                        }
-                    }
-                }
-            }
+            if (row.Parent is Rows)
+                row.ResetIndex(index);
             else
-            {
                 row.Values.Index = null;
-            }
-
-            if (reset)
-                row.ResetCachedValues();
         }
 
         ///// <summary>
