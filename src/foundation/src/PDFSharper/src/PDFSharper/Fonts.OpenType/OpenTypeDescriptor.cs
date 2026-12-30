@@ -281,13 +281,7 @@ namespace PDFSharper.Fonts.OpenType
             // ReSharper disable once IdentifierTypo
             var cmap = FontFace.cmap.cmap4;
             int segCount = cmap.segCountX2 / 2;
-            int seg;
-
-            for (seg = 0; seg < segCount; seg++)
-            {
-                if (ch <= cmap.endCount[seg])
-                    break;
-            }
+            int seg = cmap.FindSegment(ch);
             //Debug.Assert(seg < segCount);
             if (seg == segCount)
                 return 0;
@@ -359,13 +353,7 @@ namespace PDFSharper.Fonts.OpenType
             if (cmap is null)
                 return 0;
 
-            int seg;
-            for (seg = 0; seg < cmap.groups.Length; seg++)
-            {
-                if (codePoint <= cmap.groups[seg].endCharCode)
-                    break;
-            }
-
+            int seg = cmap.FindGroup(codePoint);
             if (seg == cmap.groups.Length)
                 return 0;
 
