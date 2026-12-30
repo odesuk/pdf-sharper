@@ -66,17 +66,17 @@ MigraDoc is a .NET library that allows developers to create documents such as PD
 Note: Do not replicate information from the meta data (like "6.0.0" or "prerelease").
 
 PDFSharper:
-This is a version of PDFSharper using .NET 10.
-The package ’PDFSharper’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net10.0’ and ’netstandard2.0’.
-The packages ’PDFSharper-gdi’ and ’PDFSharper-wpf’ can be used under Windows only. The Target Frameworks are ’net10.0-windows’ and ’net472’.
+This is a version of PDFSharper using .NET 8, .NET 10 and .NET 11.
+The package ’PDFSharper’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net11.0’, ’net10.0’, ’net8.0’ and ’netstandard2.0’.
+The packages ’PDFSharper-gdi’ and ’PDFSharper-wpf’ can be used under Windows only. The Target Frameworks are ’net11.0-windows’, ’net10.0-windows’, ’net8.0-windows’ and ’net472’.
 We also publish packages that contain PDFSharper plus MigraDoc.
 See the project page for further information:
 https://github.com/odesuk/pdf-sharper#readme
 
 
 PDFSharper & MigraDoc:
-This is a version of PDFSharper and MigraDoc using .NET 10.
-The package ’PDFSharper-MigraDoc’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net10.0’ and ’netstandard2.0’.
-The packages ’PDFSharper-MigraDoc-GDI’ and ’PDFSharper-MigraDoc-WPF’ can be used under Windows only. The Target Frameworks are ’net10.0-windows’ and ’net472’.
+This is a version of PDFSharper and MigraDoc using .NET 8, .NET 10 and .NET 11.
+The package ’PDFSharper-MigraDoc’ can be used on any platform including Windows and Linux. The Target Frameworks are ’net11.0’, ’net10.0’, ’net8.0’ and ’netstandard2.0’.
+The packages ’PDFSharper-MigraDoc-GDI’ and ’PDFSharper-MigraDoc-WPF’ can be used under Windows only. The Target Frameworks are ’net11.0-windows’, ’net10.0-windows’, ’net8.0-windows’ and ’net472’.
 See the project page for further information:
 https://github.com/odesuk/pdf-sharper#readme
