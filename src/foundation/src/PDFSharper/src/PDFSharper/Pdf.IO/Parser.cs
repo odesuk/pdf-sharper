@@ -1238,9 +1238,12 @@ namespace PDFSharper.Pdf.IO
 
             ReadSymbol(Symbol.StartXRef);
             // Read position behind 'startxref'.
-            _lexer.Position = ReadSize();
+            var startXRef = ReadSize();
+            _lexer.Position = startXRef;
 
             // Read all trailers.
+            // Offsets of the cross-reference sections already read, so that a /Prev cycle ends.
+            var visitedOffsets = new HashSet<SizeType> { startXRef };
             PdfTrailer? newerTrailer = null;
             while (true)
             {
@@ -1259,6 +1262,12 @@ namespace PDFSharper.Pdf.IO
                 int prev = trailer != null ? trailer.Elements.GetInteger(PdfTrailer.Keys.Prev) : 0;
                 if (prev == 0)
                     break;
+
+                if (!visitedOffsets.Add(prev))
+                {
+                    PDFSharperLogHost.Logger.LogWarning("Cross-reference chain has a cycle at /Prev {Offset}. Stopped reading older sections.", prev);
+                    break;
+                }
 
                 // Continue loading previous trailer and cache this one as the newerTrailer to add its previous trailer.
                 _lexer.Position = prev;
