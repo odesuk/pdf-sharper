@@ -227,8 +227,15 @@ namespace PDFSharper.Pdf.Advanced
         /// closure limited by the specified number of iterations.
         /// </summary>
         public PdfObject[] GetClosure(PdfObject obj, int depth)
+            => GetClosure(obj, depth, null);
+
+        /// <summary>
+        /// Returns an array containing the specified object as first element follows by its transitive
+        /// closure without the objects in excludedObjects.
+        /// </summary>
+        internal PdfObject[] GetClosure(PdfObject obj, int depth, HashSet<PdfObjectID>? excludedObjects)
         {
-            PdfReference[] references = _document.IrefTable.TransitiveClosure(obj, depth);
+            PdfReference[] references = _document.IrefTable.TransitiveClosure(obj, depth, excludedObjects);
             int count = references.Length + 1;
             PdfObject[] objects = new PdfObject[count];
             objects[0] = obj;

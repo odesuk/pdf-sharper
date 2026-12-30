@@ -279,9 +279,14 @@ namespace PDFSharper.Pdf
             Debug.Assert(ReferenceEquals(importedObjectTable.ExternalDocument, externalObject.Owner),
                 "The ExternalDocument of the importedObjectTable does not belong to the owner of object to be imported.");
 
-            // Get transitive closure of external object.
-            PdfObject[] elements = externalObject.Owner.Internals.GetClosure(externalObject);
+            // Get transitive closure of external object. Skip objects whose closure was already completely imported,
+            // because everything reachable from them is already imported and fixed up.
+            var completelyImported = importedObjectTable.GetCompletelyImported(externalObject.Owner);
+            PdfObject[] elements = externalObject.Owner.Internals.GetClosure(externalObject, Int32.MaxValue, completelyImported);
             int count = elements.Length;
+            var externalIDs = new PdfObjectID[count];
+            for (int idx = 0; idx < count; idx++)
+                externalIDs[idx] = elements[idx].ObjectID;
 #if DEBUG_
             for (int idx = 0; idx < count; idx++)
             {
@@ -354,6 +359,14 @@ namespace PDFSharper.Pdf
                 var obj = elements[idx];
                 Debug.Assert(owner != null);
                 FixUpObject(importedObjectTable, importedObjectTable.Owner, obj);
+            }
+
+            // Not reached if an exception occurred, so that the next import visits these objects again.
+            foreach (var externalID in externalIDs)
+            {
+                // The root object can be a direct object.
+                if (!externalID.IsEmpty)
+                    completelyImported.Add(externalID);
             }
 
             // Return the imported root object.

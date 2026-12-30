@@ -400,13 +400,14 @@ namespace PDFSharper.Pdf.Advanced
         /// <summary>
         /// Calculates the transitive closure of the specified PdfObject with the specified depth, i.e. all indirect objects
         /// recursively reachable from the specified object in up to maximally depth steps.
+        /// Objects in the optional set excludedObjects are neither returned nor followed.
         /// </summary>
-        public PdfReference[] TransitiveClosure(PdfObject pdfObject, int depth = Int16.MaxValue)
+        public PdfReference[] TransitiveClosure(PdfObject pdfObject, int depth = Int16.MaxValue, HashSet<PdfObjectID>? excludedObjects = null)
         {
             CheckConsistence();
             Dictionary<PdfItem, object?> objects = new();
             _overflow = new();
-            TransitiveClosureImplementation(objects, pdfObject);
+            TransitiveClosureImplementation(objects, pdfObject, excludedObjects);
         TryAgain:
             if (_overflow.Count > 0)
             {
@@ -416,7 +417,7 @@ namespace PDFSharper.Pdf.Advanced
                 for (int idx = 0; idx < array.Length; idx++)
                 {
                     PdfObject obj = array[idx];
-                    TransitiveClosureImplementation(objects, obj);
+                    TransitiveClosureImplementation(objects, obj, excludedObjects);
                 }
                 goto TryAgain;
             }
@@ -449,7 +450,7 @@ namespace PDFSharper.Pdf.Advanced
         static int _nestingLevel;
         Dictionary<PdfItem, object?> _overflow = new();
 
-        void TransitiveClosureImplementation(Dictionary<PdfItem, object?> objects, PdfObject pdfObject/*, ref int depth*/)
+        void TransitiveClosureImplementation(Dictionary<PdfItem, object?> objects, PdfObject pdfObject, HashSet<PdfObjectID>? excludedObjects/*, ref int depth*/)
         {
             try
             {
@@ -514,7 +515,7 @@ namespace PDFSharper.Pdf.Advanced
                             if (iref.ObjectID.ObjectNumber == 23)
                                 _ = typeof(int);
 #endif
-                            if (!objects.ContainsKey(iref))
+                            if (!objects.ContainsKey(iref) && excludedObjects?.Contains(iref.ObjectID) != true)
                             {
                                 PdfObject value = iref.Value;
 
@@ -532,7 +533,7 @@ namespace PDFSharper.Pdf.Advanced
                                     objects.Add(iref, null);
                                     //Debug.WriteLine(String.Format("objects.Add('{0}', null);", iref.ObjectID.ToString()));
                                     if (value is PdfArray || value is PdfDictionary)
-                                        TransitiveClosureImplementation(objects, value /*, ref depth*/);
+                                        TransitiveClosureImplementation(objects, value, excludedObjects /*, ref depth*/);
                                 }
                                 //else
                                 //{
@@ -549,7 +550,7 @@ namespace PDFSharper.Pdf.Advanced
                             //if (pdfObject28 != null)
                             //  Debug.Assert(Object.ReferenceEquals(pdfObject28.Document, _document));
                             if (item is PdfObject pdfObj and (PdfDictionary or PdfArray))
-                                TransitiveClosureImplementation(objects, pdfObj /*, ref depth*/);
+                                TransitiveClosureImplementation(objects, pdfObj, excludedObjects /*, ref depth*/);
                         }
                     }
                 }

@@ -74,6 +74,27 @@ namespace PDFSharper.Pdf.Advanced
         public PdfReference this[PdfObjectID externalID] => _externalIDs[externalID.ToString()];
 
         /// <summary>
+        /// Gets the identifiers of those external objects whose transitive closure is completely imported.
+        /// An object that is only in this table does not count: PdfPages.Insert adds the substitute of an imported page,
+        /// but not all objects the external page refers to are imported at that time.
+        /// The set starts over if new objects were added to the external document, because imported objects may refer to them.
+        /// It contains identifiers, not references, because this table must not keep the external document alive.
+        /// </summary>
+        public HashSet<PdfObjectID> GetCompletelyImported(PdfDocument externalDocument)
+        {
+            int maxObjectNumber = externalDocument.IrefTable.MaxObjectNumber;
+            if (maxObjectNumber != _maxExternalObjectNumber)
+            {
+                _completelyImported.Clear();
+                _maxExternalObjectNumber = maxObjectNumber;
+            }
+            return _completelyImported;
+        }
+
+        readonly HashSet<PdfObjectID> _completelyImported = [];
+        int _maxExternalObjectNumber;
+
+        /// <summary>
         /// Maps external object identifiers to cross-reference entries of the importing document
         /// {PdfObjectID -> PdfReference}.
         /// </summary>
