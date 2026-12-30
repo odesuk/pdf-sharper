@@ -7,6 +7,8 @@ using PDFSharper.Pdf.Advanced;
 using PDFSharper.Quality;
 using PDFSharper.Snippets.Font;
 using PDFSharper.TestHelper;
+using MigraDoc.DocumentObjectModel.Tables;
+using MigraDoc.DocumentObjectModel.Visitors;
 using MigraDoc.Rendering;
 using Xunit;
 using FluentAssertions;
@@ -495,6 +497,85 @@ namespace MigraDoc.DocumentObjectModel.Tests
                 bottomBorderDrawLinePartLines.Should().NotContain(contentStreamHeadingBottomWidth, "row 2 top border should not be set as the values should be the same as for the bottom border");
                 bottomBorderDrawLinePartLines.Should().NotContain(contentStreamHeadingBottomColor, "row 2 top border should not be set as the values should be the same as for the bottom border");
             }
+        }
+
+        [Fact]
+        public void Test_Effective_Top_Border_After_Repeated_Heading()
+        {
+            var table = CreateTableWithIndexedCells(3, 10);
+
+            // Two heading rows with merged cells.
+            table[0, 0].MergeDown = 1;
+            table[0, 1].MergeRight = 1;
+            table[0, 0].Borders.Bottom.Width = 3; // Used for merged cell.
+            table[1, 0].Borders.Bottom.Width = 3;
+            table[1, 1].Borders.Bottom.Width = 4;
+            table[1, 2].Borders.Bottom.Width = 5;
+            const int lastHeadingRow = 1;
+
+            // Content rows. The cell in row 4 covers the first column of the rows 5 to 7.
+            table[4, 0].MergeDown = 3;
+            table[6, 1].MergeRight = 1;
+            for (var row = 2; row < 10; row++)
+            {
+                for (var col = 0; col < 3; col++)
+                    table[row, col].Borders.Bottom.Width = 1;
+            }
+
+            var mergedCells = new MergedCellList(table);
+            double TopWidth(int row, int col) => mergedCells.GetEffectiveBordersPdf(table[row, col], lastHeadingRow).Top.Width.Point;
+
+            // Without repeated heading the previous content row is the top neighbor.
+            TopWidth(6, 1).Should().Be(1);
+            TopWidth(8, 0).Should().Be(1);
+            TopWidth(8, 1).Should().Be(1);
+            TopWidth(8, 2).Should().Be(1);
+
+            // The row following a repeated heading has the last heading row as top neighbor.
+            mergedCells.AddHeaderInsertionRowIndex(2);
+            mergedCells.AddHeaderInsertionRowIndex(6);
+            TopWidth(6, 1).Should().Be(4);
+            TopWidth(8, 1).Should().Be(1);
+
+            mergedCells.AddHeaderInsertionRowIndex(8);
+            TopWidth(8, 0).Should().Be(3);
+            TopWidth(8, 1).Should().Be(4);
+            TopWidth(8, 2).Should().Be(5);
+            TopWidth(7, 1).Should().Be(1);
+            TopWidth(9, 1).Should().Be(1);
+        }
+
+        [Fact]
+        public void Test_Effective_Right_Border_Next_To_Vertically_Merged_Cell()
+        {
+            var table = CreateTableWithIndexedCells(3, 6);
+            table[1, 2].MergeDown = 2;
+            for (var row = 0; row < 6; row++)
+                table[row, 2].Borders.Left.Width = 2;
+
+            var mergedCells = new MergedCellList(table);
+            double RightWidth(int row, int col) => mergedCells.GetEffectiveBordersPdf(table[row, col], -1).Right.Width.Point;
+
+            RightWidth(0, 1).Should().Be(2);
+            RightWidth(1, 1).Should().Be(2);
+            // A neighbor starting in a row above is not considered, and cells of the rows below must not be used instead.
+            RightWidth(2, 1).Should().Be(0);
+            RightWidth(3, 1).Should().Be(0);
+            RightWidth(4, 1).Should().Be(2);
+        }
+
+        static Table CreateTableWithIndexedCells(int columns, int rows)
+        {
+            var table = new Document().AddSection().AddTable();
+            for (var col = 0; col < columns; col++)
+                table.AddColumn();
+            for (var row = 0; row < rows; row++)
+            {
+                table.AddRow();
+                for (var col = 0; col < columns; col++)
+                    table[row, col].AddParagraph($"{row}/{col}");
+            }
+            return table;
         }
     }
 }

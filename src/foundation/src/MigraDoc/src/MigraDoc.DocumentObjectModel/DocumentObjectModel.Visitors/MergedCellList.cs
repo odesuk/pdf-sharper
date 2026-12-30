@@ -459,13 +459,39 @@ namespace MigraDoc.DocumentObjectModel.Visitors
             if (cell.Row.Index == 0)
                 return null;
 
-            for (var index = cellIdx - 1; index >= 0; --index)
+            var startIdx = cellIdx - 1;
+            if (topRowIndexOverride != null)
+            {
+                // Cells below the overriding row cannot be the neighbor. Skip them, as there may be many pages of content rows in between.
+                startIdx = Math.Min(startIdx, GetLastCellIndexUpToRow(topRowIndexOverride.Value));
+            }
+
+            for (var index = startIdx; index >= 0; --index)
             {
                 var currCell = this[index];
                 if (IsNeighborTop(cell, currCell, topRowIndexOverride))
                     return currCell;
             }
             return null;
+        }
+
+        /// <summary>
+        /// Gets the index of the last cell in this list whose row index is not greater than rowIndex, or -1 if there is no such cell.
+        /// </summary>
+        int GetLastCellIndexUpToRow(int rowIndex)
+        {
+            // The list is sorted by row index.
+            int low = 0;
+            int high = Count - 1;
+            while (low <= high)
+            {
+                int mid = low + (high - low) / 2;
+                if (this[mid].Row.Index <= rowIndex)
+                    low = mid + 1;
+                else
+                    high = mid - 1;
+            }
+            return high;
         }
 
         Cell? GetNeighborLeft(int cellIdx)
@@ -501,12 +527,7 @@ namespace MigraDoc.DocumentObjectModel.Visitors
                 if (cell2.Row.Index == cell.Row.Index)
                     return cell2;
             }
-            for (var index = cellIdx + 2; index < Count; ++index)
-            {
-                var currCell = this[index];
-                if (IsNeighborRight(cell, currCell))
-                    return currCell;
-            }
+            // The list is sorted by row index, so all following cells start in rows below and cannot be the right neighbor.
             return null;
         }
 
@@ -528,7 +549,7 @@ namespace MigraDoc.DocumentObjectModel.Visitors
         /// <summary>
         /// Returns whether cell2 is a neighbor of cell1 at the specified position.
         /// </summary>
-        [Obsolete("Use IsNeighborTop, IsNeighborBottom, IsNeighborLeft, IsNeighborRight instead.")]
+        [Obsolete("Use IsNeighborTop, IsNeighborBottom, IsNeighborLeft instead.")]
         bool IsNeighbor(Cell cell1, Cell cell2, NeighborPosition position)
         {
             bool isNeighbor = false;
@@ -585,15 +606,6 @@ namespace MigraDoc.DocumentObjectModel.Visitors
             return isNeighbor;
         }
 
-        bool IsNeighborRight(Cell cell1, Cell cell2)
-        {
-            var rightClmIdx = cell1.Column.Index + cell1.MergeRight + 1;
-            var isNeighbor = cell2.Row.Index <= cell1.Row.Index &&
-                             cell2.Row.Index + cell2.MergeDown >= cell1.Row.Index &&
-                             cell2.Column.Index == rightClmIdx;
-            return isNeighbor;
-        }
-
         /// <summary>
         /// Returns true, if cell2 is the top neighbor of cell1.
         /// TopRowIndexOverride may be used to manually override the top neighbor row index determined by cell1.
@@ -624,7 +636,7 @@ namespace MigraDoc.DocumentObjectModel.Visitors
 
         int GetLastKnownHeaderInsertionRowIndex()
         {
-            return _headerInsertionRowIndices.Any() ? _headerInsertionRowIndices.Last() : -1;
+            return _headerInsertionRowIndices.Count > 0 ? _headerInsertionRowIndices.Max : -1;
         }
 
     }
