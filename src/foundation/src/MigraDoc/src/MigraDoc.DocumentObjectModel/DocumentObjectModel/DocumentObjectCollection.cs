@@ -167,6 +167,20 @@ namespace MigraDoc.DocumentObjectModel
         }
 
         /// <summary>
+        /// Replaces all elements of the collection and sets the parent of new elements.
+        /// </summary>
+        internal void ReplaceElements(List<DocumentObject?> elements)
+        {
+            foreach (var element in elements)
+            {
+                if (element is { Parent: null })
+                    SetParent(element);
+                element?.ResetCachedValues();
+            }
+            _elements = elements;
+        }
+
+        /// <summary>
         /// Inserts the object into the collection and sets its parent.
         /// </summary>
         public virtual void Add(DocumentObject? value)
