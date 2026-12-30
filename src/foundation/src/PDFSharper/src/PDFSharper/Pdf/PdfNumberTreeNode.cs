@@ -97,6 +97,27 @@ namespace PDFSharper.Pdf
         }
 
         /// <summary>
+        /// Gets the index of the specified key in the Nums array of this node, or -1 if the key does not exist.
+        /// </summary>
+        internal int IndexOfKey(int key)
+        {
+            var elements = Elements.GetArray(Keys.Nums)?.Elements;
+            if (elements == null)
+                return -1;
+
+            // In trees created by PDFSharper the keys are consecutive and start with 0. Entries are key / value pairs.
+            if (key >= 0 && key < elements.Count / 2 && elements[2 * key] is PdfInteger number && number.Value == key)
+                return 2 * key;
+
+            for (int idx = 0; idx < elements.Count; idx++)
+            {
+                if (elements[idx] is PdfInteger item && item.Value == key)
+                    return idx;
+            }
+            return -1;
+        }
+
+        /// <summary>
         /// Gets the least key.
         /// </summary>
         public string LeastKey => "todo";

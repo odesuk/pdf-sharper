@@ -346,7 +346,8 @@ namespace PDFSharper.UniversalAccessibility
             var structParents = new PdfInteger(UaManager.CurrentPage.Elements.GetInteger(PdfPage.Keys.StructParents));
 
             // Get the PdfArray for this page in parentTreeRootNums.
-            var isInParentTree = parentTreeRootNums.Elements.OfType<PdfInteger>().Any(x => x.Value == structParents.Value);
+            var iKey = parentTreeRoot.IndexOfKey(structParents.Value);
+            var isInParentTree = iKey != -1;
             Debug.Assert(hasStructparents == isInParentTree);
 
             // Create it, if necessary.
@@ -358,12 +359,9 @@ namespace PDFSharper.UniversalAccessibility
                 Debug.Assert(lastKey != null && lastKey.Value + 1 == structParents.Value, "The values should be continuous.");
 
                 parentTreeRoot.AddNumber(structParents.Value, new PdfArray());
+                iKey = count;
             }
 
-            var structParentsMatches = parentTreeRootNums.Elements.OfType<PdfInteger>().Where(x => x.Value == structParents.Value).ToList();
-            Debug.Assert(structParentsMatches.Count == 1);
-
-            var iKey = parentTreeRootNums.Elements.IndexOf(structParentsMatches.First());
             var iValue = iKey + 1;
             Debug.Assert(parentTreeRootNums.Elements.Count > iValue);
 
@@ -411,7 +409,7 @@ namespace PDFSharper.UniversalAccessibility
             var structParents = new PdfInteger(annotation.Elements.GetInteger(PdfAnnotation.Keys.StructParent));
 
             // Get the PdfArray for this page in parentTreeRootNums.
-            var isInParentTree = parentTreeRootNums.Elements.OfType<PdfInteger>().Any(x => x.Value == structParents.Value);
+            var isInParentTree = parentTreeRoot.IndexOfKey(structParents.Value) != -1;
             Debug.Assert(hasStructParents == isInParentTree);
 
             // Create it, if necessary.
