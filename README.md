@@ -8,7 +8,7 @@ and a namespace change.
 ## Why this fork exists
 
 The fork gives Tateeda a copy it can version, patch and ship independently of the upstream release
-cadence. It targets .NET 10 instead of the upstream .NET 6, and it fixes the `netstandard2.0`
+cadence. It targets .NET 8, .NET 10 and .NET 11 instead of the upstream .NET 6, and it fixes the `netstandard2.0`
 build for current SDKs (C# 14 changed overload resolution for `Span<T>.Reverse()`, which broke the
 upstream source). Further changes are tracked in the commit history.
 
@@ -82,14 +82,14 @@ never depends on the asset CDN.
 
 ## Compatibility
 
-- Core build: `net10.0` and `netstandard2.0`, platform independent.
-- GDI build: `net10.0-windows` and `net472`, Windows only.
-- WPF build: `net10.0-windows` and `net472`, Windows only.
+- Core build: `net11.0`, `net10.0`, `net8.0` and `netstandard2.0`, platform independent.
+- GDI build: `net11.0-windows`, `net10.0-windows`, `net8.0-windows` and `net472`, Windows only.
+- WPF build: `net11.0-windows`, `net10.0-windows`, `net8.0-windows` and `net472`, Windows only.
 - API surface is kept aligned with PDFsharp 6.1.1.
 
-The fork targets .NET 10 (current LTS) instead of the upstream .NET 6 target. Applications on older
-runtimes still resolve the `netstandard2.0` asset, which is the same code path PDFsharp used for
-.NET Framework.
+The fork targets .NET 8, .NET 10 and .NET 11 instead of the upstream .NET 6 target. In the core
+packages, applications on older runtimes still resolve the `netstandard2.0` asset, which is the
+same code path PDFsharp used for .NET Framework.
 
 ## License
 
