@@ -18,10 +18,14 @@ namespace PDFSharper.Pdf.Advanced
                 throw new ArgumentNullException(nameof(externalDocument));
             Owner = owner ?? throw new ArgumentNullException(nameof(owner));
             _externalDocumentHandle = externalDocument.Handle;
-            _xObjects = new PdfFormXObject[externalDocument.PageCount];
+            _pageCount = externalDocument.PageCount;
         }
 
-        readonly PdfFormXObject[] _xObjects;
+        readonly int _pageCount;
+
+        // Created on first use because most tables are only used to import objects, but not XObjects.
+        PdfFormXObject[] XObjects => _xObjects ??= new PdfFormXObject[_pageCount];
+        PdfFormXObject[]? _xObjects;
 
         /// <summary>
         /// Gets the document this table belongs to.
@@ -37,12 +41,12 @@ namespace PDFSharper.Pdf.Advanced
 
         public PdfFormXObject GetXObject(int pageNumber)
         {
-            return _xObjects[pageNumber - 1];
+            return XObjects[pageNumber - 1];
         }
 
         public void SetXObject(int pageNumber, PdfFormXObject xObject)
         {
-            _xObjects[pageNumber - 1] = xObject;
+            XObjects[pageNumber - 1] = xObject;
         }
 
         /// <summary>
@@ -68,6 +72,27 @@ namespace PDFSharper.Pdf.Advanced
         /// Gets the cloned object that corresponds to the specified external identifier.
         /// </summary>
         public PdfReference this[PdfObjectID externalID] => _externalIDs[externalID.ToString()];
+
+        /// <summary>
+        /// Gets the identifiers of those external objects whose transitive closure is completely imported.
+        /// An object that is only in this table does not count: PdfPages.Insert adds the substitute of an imported page,
+        /// but not all objects the external page refers to are imported at that time.
+        /// The set starts over if new objects were added to the external document, because imported objects may refer to them.
+        /// It contains identifiers, not references, because this table must not keep the external document alive.
+        /// </summary>
+        public HashSet<PdfObjectID> GetCompletelyImported(PdfDocument externalDocument)
+        {
+            int maxObjectNumber = externalDocument.IrefTable.MaxObjectNumber;
+            if (maxObjectNumber != _maxExternalObjectNumber)
+            {
+                _completelyImported.Clear();
+                _maxExternalObjectNumber = maxObjectNumber;
+            }
+            return _completelyImported;
+        }
+
+        readonly HashSet<PdfObjectID> _completelyImported = [];
+        int _maxExternalObjectNumber;
 
         /// <summary>
         /// Maps external object identifiers to cross-reference entries of the importing document

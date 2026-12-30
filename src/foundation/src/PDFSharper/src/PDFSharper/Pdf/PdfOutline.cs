@@ -450,6 +450,13 @@ namespace PDFSharper.Pdf
         /// Creates key/values pairs according to the object structure.
         /// </summary>
         internal override void PrepareForSave()
+            => PrepareForSave(-1);
+
+        /// <summary>
+        /// Creates key/values pairs according to the object structure.
+        /// </summary>
+        /// <param name="index">The index of this item in the outlines of its parent, or -1 if not known.</param>
+        void PrepareForSave(int index)
         {
             bool hasKids = HasChildren;
             // Is something to do at all?
@@ -475,7 +482,8 @@ namespace PDFSharper.Pdf
                     Elements[Keys.Parent] = _parent.Reference;
 
                     int count = _parent!._outlines!.Count;
-                    int index = _parent._outlines.IndexOf(this);
+                    if (index < 0 || index >= count || !ReferenceEquals(_parent._outlines[index], this))
+                        index = _parent._outlines.IndexOf(this);
                     Debug.Assert(index != -1);
 
                     // Has destination?
@@ -510,8 +518,8 @@ namespace PDFSharper.Pdf
                 // Prepare child elements.
                 if (hasKids)
                 {
-                    foreach (var outline in _outlines!)
-                        outline.PrepareForSave();
+                    for (int idx = 0; idx < _outlines!.Count; idx++)
+                        _outlines[idx].PrepareForSave(idx);
                 }
             }
         }

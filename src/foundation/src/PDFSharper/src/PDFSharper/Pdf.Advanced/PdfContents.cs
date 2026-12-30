@@ -78,18 +78,24 @@ namespace PDFSharper.Pdf.Advanced
         /// </summary>
         public PdfContent CreateSingleContent()
         {
-            byte[] bytes = Array.Empty<byte>();
-            byte[] bytes1;
-            byte[] bytes2;
+            var streams = new List<byte[]>(Elements.Count);
+            int length = 0;
             foreach (PdfItem iref in Elements)
             {
                 PdfDictionary cont = (PdfDictionary)((PdfReference)iref).Value;
-                bytes1 = bytes;
-                bytes2 = cont.Stream!.UnfilteredValue;
-                bytes = new byte[bytes1.Length + bytes2.Length + 1];
-                bytes1.CopyTo(bytes, 0);
-                bytes[bytes1.Length] = (byte)'\n';
-                bytes2.CopyTo(bytes, bytes1.Length + 1);
+                byte[] stream = cont.Stream!.UnfilteredValue;
+                streams.Add(stream);
+                length += stream.Length + 1;
+            }
+
+            // Each content stream is preceded by a line feed.
+            byte[] bytes = new byte[length];
+            int position = 0;
+            foreach (byte[] stream in streams)
+            {
+                bytes[position++] = (byte)'\n';
+                stream.CopyTo(bytes, position);
+                position += stream.Length;
             }
             PdfContent content = new PdfContent(Owner);
             content.Stream = new PdfDictionary.PdfStream(bytes, content);

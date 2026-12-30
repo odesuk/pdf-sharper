@@ -90,12 +90,20 @@ namespace PDFSharper.Pdf
                 Elements.SetObject(Keys.Names, names);
             }
 
-            // Insert names sorted by key.
-            int i = 0;
-            while (i < names.Elements.Count && string.CompareOrdinal(names.Elements.GetString(i), key) < 0)
-                // Entries are key / value pairs, so add 2.
-                i += 2;
+            // Insert names sorted by key. The names are already sorted, so search the first key that is not less than the new one.
+            int low = 0;
+            int high = NamesCount;
+            while (low < high)
+            {
+                int middle = (low + high) / 2;
+                // Entries are key / value pairs, so multiply by 2.
+                if (string.CompareOrdinal(names.Elements.GetString(2 * middle), key) < 0)
+                    low = middle + 1;
+                else
+                    high = middle;
+            }
 
+            int i = 2 * low;
             names.Elements.Insert(i, new PdfString(key));
             names.Elements.Insert(i + 1, value);
             _updateRequired = true;

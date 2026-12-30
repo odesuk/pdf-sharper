@@ -89,7 +89,11 @@ namespace PDFSharper.Fonts.OpenType
                 glyphIdArray = new ushort[glyphCount];
 
                 for (int idx = 0; idx < segCount; idx++)
+                {
                     endCount[idx] = _fontData.ReadUShort();
+                    if (idx > 0 && endCount[idx] < endCount[idx - 1])
+                        _isSorted = false;
+                }
 
                 // Read reserved pad.
                 _fontData.ReadUShort();
@@ -111,6 +115,35 @@ namespace PDFSharper.Fonts.OpenType
                 throw new InvalidOperationException(PSSR.ErrorReadingFontData, ex);
             }
         }
+
+        /// <summary>
+        /// Gets the index of the first segment whose end code is greater than or equal to the specified character,
+        /// or the number of segments if no such segment exists.
+        /// </summary>
+        internal int FindSegment(char ch)
+        {
+            // Check the first segments one by one because Latin characters are usually found there.
+            // Check all segments this way if they are not sorted, i.e. the font violates the specification.
+            int low = 0;
+            int high = endCount.Length;
+            for (; low < high && (low < 4 || !_isSorted); low++)
+            {
+                if (ch <= endCount[low])
+                    return low;
+            }
+
+            while (low < high)
+            {
+                int middle = (low + high) / 2;
+                if (endCount[middle] < ch)
+                    low = middle + 1;
+                else
+                    high = middle;
+            }
+            return low;
+        }
+
+        bool _isSorted = true;
     }
 
     /// <summary>
@@ -161,6 +194,8 @@ namespace PDFSharper.Fonts.OpenType
                     group.startCharCode = _fontData.ReadULong();
                     group.endCharCode = _fontData.ReadULong();
                     group.startGlyphIndex = _fontData.ReadULong();
+                    if (i > 0 && group.endCharCode < groups[i - 1].endCharCode)
+                        _isSorted = false;
                 }
             }
             catch (Exception ex)
@@ -168,6 +203,34 @@ namespace PDFSharper.Fonts.OpenType
                 throw new InvalidOperationException(PSSR.ErrorReadingFontData, ex);
             }
         }
+
+        /// <summary>
+        /// Gets the index of the first group whose end code is greater than or equal to the specified code point,
+        /// or the number of groups if no such group exists.
+        /// </summary>
+        internal int FindGroup(int codePoint)
+        {
+            // Check all groups one by one if they are not sorted, i.e. the font violates the specification.
+            int low = 0;
+            int high = groups.Length;
+            for (; low < high && !_isSorted; low++)
+            {
+                if (codePoint <= groups[low].endCharCode)
+                    return low;
+            }
+
+            while (low < high)
+            {
+                int middle = (low + high) / 2;
+                if (groups[middle].endCharCode < codePoint)
+                    low = middle + 1;
+                else
+                    high = middle;
+            }
+            return low;
+        }
+
+        bool _isSorted = true;
     }
 
     /// <summary>
