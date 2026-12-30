@@ -17,12 +17,10 @@ namespace PDFSharper.Tests.IO
         [Fact]
         public void Read_objects_from_several_object_streams()
         {
-            var pdf = CreatePdf(
+            var document = OpenPdf(
                 "<</Type/Catalog/Pages 2 0 R/A 20 0 R/B 21 0 R/C 30 0 R>>",
                 (10, null, [(20, "<</V 20>>"), (21, "<</V 21>>")]),
                 (11, null, [(30, "<</V 30>>")]));
-
-            var document = PdfReader.Open(new MemoryStream(pdf), PdfDocumentOpenMode.Modify);
 
             GetValue(document, "/A").Should().Be(20);
             GetValue(document, "/B").Should().Be(21);
@@ -33,12 +31,10 @@ namespace PDFSharper.Tests.IO
         public void First_loaded_object_stream_wins_for_duplicate_object_ID()
         {
             // The cross-reference stream assigns object 20 to object stream 11, which is therefore loaded first.
-            var pdf = CreatePdf(
+            var document = OpenPdf(
                 "<</Type/Catalog/Pages 2 0 R/A 20 0 R/B 21 0 R>>",
                 (10, null, [(20, "<</V 1>>"), (21, "<</V 21>>")]),
                 (11, null, [(20, "<</V 2>>")]));
-
-            var document = PdfReader.Open(new MemoryStream(pdf), PdfDocumentOpenMode.Modify);
 
             GetValue(document, "/A").Should().Be(2);
             GetValue(document, "/B").Should().Be(21);
@@ -48,12 +44,10 @@ namespace PDFSharper.Tests.IO
         public void Object_stream_with_length_in_later_object_stream_is_retried()
         {
             // The length of object stream 10 is object 30, which resides in object stream 11.
-            var pdf = CreatePdf(
+            var document = OpenPdf(
                 "<</Type/Catalog/Pages 2 0 R/A 20 0 R>>",
                 (10, 30, [(20, "<</V 20>>")]),
                 (11, null, [(30, "12")]));
-
-            var document = PdfReader.Open(new MemoryStream(pdf), PdfDocumentOpenMode.Modify);
 
             GetValue(document, "/A").Should().Be(20);
         }
@@ -61,10 +55,9 @@ namespace PDFSharper.Tests.IO
         [Fact]
         public void Missing_compressed_object_throws()
         {
-            var pdf = CreatePdf(
+            var document = OpenPdf(
                 "<</Type/Catalog/Pages 2 0 R/A 20 0 R>>",
                 (10, null, [(20, "<</V 20>>")]));
-            var document = PdfReader.Open(new MemoryStream(pdf), PdfDocumentOpenMode.Modify);
             var parser = new Parser(document, new PdfReaderOptions(), null);
 
             // Position -1 indicates a compressed object.
@@ -72,6 +65,9 @@ namespace PDFSharper.Tests.IO
 
             action.Should().Throw<PdfReaderException>();
         }
+
+        static PdfDocument OpenPdf(string catalog, params (int ID, int? LengthID, (int ID, string Body)[] Objects)[] objectStreams)
+            => PdfReader.Open(new MemoryStream(CreatePdf(catalog, objectStreams)), PdfDocumentOpenMode.Modify);
 
         static int GetValue(PdfDocument document, string key)
             => document.Internals.Catalog.Elements.GetDictionary(key)!.Elements.GetInteger("/V");
