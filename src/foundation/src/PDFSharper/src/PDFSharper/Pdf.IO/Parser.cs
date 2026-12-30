@@ -956,32 +956,22 @@ namespace PDFSharper.Pdf.IO
         PdfObject ReadIndirectObjectFromObjectStreamInternal(PdfObjectID objectID, SuppressExceptions? suppressObjectOrderExceptions)
         {
             var doNextRound = true;
-            var checkedObjectStreams = new List<PdfObjectStream>();
 
             // If the object can’t be loaded immediately, retry loading after updating ObjectStreams.
             while (doNextRound)
             {
-                foreach (var objectStreamWithParser in _objectStreamsWithParsers.Values)
+                if (_objectStreamsByObjectID.TryGetValue(objectID, out var objectStreamWithParser)
+                    && objectStreamWithParser.ObjectStream.TryGetObjectOffset(objectID, out var offset, suppressObjectOrderExceptions))
                 {
-                    var objectStream = objectStreamWithParser.ObjectStream;
+                    if (SuppressExceptions.HasError(suppressObjectOrderExceptions))
+                        return null!;
 
-                    if (checkedObjectStreams.Contains(objectStream))
-                        continue;
-
-                    checkedObjectStreams.Add(objectStream);
-
-                    if (objectStream.TryGetObjectOffset(objectID, out var offset, suppressObjectOrderExceptions))
-                    {
-                        if (SuppressExceptions.HasError(suppressObjectOrderExceptions))
-                            return null!;
-
-                        var objectStreamParser = objectStreamWithParser.Parser;
-                        objectStreamParser._lexer.Position = offset;
-                        var pdfObject = objectStreamParser.ReadObjectInternal(null, objectID, false, true, suppressObjectOrderExceptions);
-                        if (SuppressExceptions.HasError(suppressObjectOrderExceptions))
-                            return null!;
-                        return pdfObject;
-                    }
+                    var objectStreamParser = objectStreamWithParser.Parser;
+                    objectStreamParser._lexer.Position = offset;
+                    var pdfObject = objectStreamParser.ReadObjectInternal(null, objectID, false, true, suppressObjectOrderExceptions);
+                    if (SuppressExceptions.HasError(suppressObjectOrderExceptions))
+                        return null!;
+                    return pdfObject;
                 }
 
                 //Debug.WriteLine($"Reading indirect object with ID {objectID} from ObjectStream will be retried.");
@@ -1113,6 +1103,13 @@ namespace PDFSharper.Pdf.IO
 
                         // Read and add all References to objects residing in the object stream.
                         objectStream.ReadReferences(_document.IrefTable);
+
+                        // If an ID occurs in more than one ObjectStream, the one loaded first wins.
+                        foreach (var objectID in objectStream.ObjectIDs)
+                        {
+                            if (!_objectStreamsByObjectID.ContainsKey(objectID))
+                                _objectStreamsByObjectID.Add(objectID, (objectStream, objectStreamParser));
+                        }
 
                         // Try a next round as long as at least one ObjectStream could be loaded.
                         doNextRound = true;
@@ -1699,6 +1696,11 @@ namespace PDFSharper.Pdf.IO
         readonly PdfReaderOptions _options;
         readonly Lexer _lexer;
         readonly Dictionary<PdfObjectID, (PdfObjectStream ObjectStream, Parser Parser)> _objectStreamsWithParsers = new();
+
+        /// <summary>
+        /// Maps the ID of each compressed object to the ObjectStream that contains it.
+        /// </summary>
+        readonly Dictionary<PdfObjectID, (PdfObjectStream ObjectStream, Parser Parser)> _objectStreamsByObjectID = new();
         readonly Parser _documentParser;
         private int _endStreamNotFoundCounter = 0;
         readonly ILogger _logger;

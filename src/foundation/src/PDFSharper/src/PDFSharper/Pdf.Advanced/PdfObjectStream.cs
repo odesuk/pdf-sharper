@@ -87,6 +87,11 @@ namespace PDFSharper.Pdf.Advanced
         }
 
         /// <summary>
+        /// Gets the IDs of all objects inside this ObjectStream. Empty before ReadReferences was called.
+        /// </summary>
+        internal IEnumerable<PdfObjectID> ObjectIDs => _objectOffsets?.Keys ?? Enumerable.Empty<PdfObjectID>();
+
+        /// <summary>
         /// Tries to get the position of the PdfObject inside this ObjectStream.
         /// </summary>
         internal bool TryGetObjectOffset(PdfObjectID pdfObjectID, out SizeType offset, SuppressExceptions? suppressObjectOrderExceptions)
