@@ -467,6 +467,12 @@ namespace PDFSharper.Pdf.IO
                     // And this other dictionary can be wrapped in an object stream.
                     // Makes no sense at all, but some producer apps do it this way.
                     var state = SaveState();
+                    // Reading the length object may read a stream whose length is indirect again, so limit the depth.
+                    // Counted on the document parser to share one limit with all object stream parsers.
+                    if (_documentParser._streamLengthDepth >= MaxStreamLengthDepth)
+                        ParserDiagnostics.ThrowParserException($"Indirect stream lengths are nested deeper than {MaxStreamLengthDepth} levels."); // TODO L10N using PSSR.
+
+                    _documentParser._streamLengthDepth++;
                     try
                     {
                         lengthObject = ReadIndirectObject(reference, suppressObjectOrderExceptions);
@@ -477,6 +483,10 @@ namespace PDFSharper.Pdf.IO
                     {
                         // If somebody came here, please send us your PDF file so that we can fix it (https://github.com/odesuk/pdf-sharper/issues).
                         throw TH.ObjectNotAvailableException_CannotRetrieveStreamLength(ex);
+                    }
+                    finally
+                    {
+                        _documentParser._streamLengthDepth--;
                     }
                     RestoreState(state);
                 }
@@ -1688,6 +1698,8 @@ namespace PDFSharper.Pdf.IO
 
         const int MaxNestingDepth = 256;
         int _nestingDepth;
+        const int MaxStreamLengthDepth = 16;
+        int _streamLengthDepth;
 
         readonly PdfDocument _document;
         readonly PdfReaderOptions _options;
