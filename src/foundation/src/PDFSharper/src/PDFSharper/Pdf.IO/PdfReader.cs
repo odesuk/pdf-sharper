@@ -441,14 +441,30 @@ namespace PDFSharper.Pdf.IO
             Debug.Assert(_document.IrefTable.IsUnderConstruction);
 
             var finishedObjects = new HashSet<PdfObject>();
+            // An explicit worklist instead of recursion, because a chain of references can be arbitrarily long.
+            var pendingObjects = new Stack<PdfObject>();
 
             foreach (var iref in _document.IrefTable.AllReferences)
             {
                 Debug.Assert(iref.Value != null,
                     "All references saved in IrefTable should have been created when their referred PdfObject has been accessible.");
 
-                // Get and update object’s references.
-                FinishItemReferences(iref.Value, _document, finishedObjects);
+                AddPendingItem(iref.Value, finishedObjects, pendingObjects);
+            }
+
+            // Get and update object’s references.
+            while (pendingObjects.Count > 0)
+            {
+                // For PdfDictionary and PdfArray, get and update child references.
+                switch (pendingObjects.Pop())
+                {
+                    case PdfDictionary childDictionary:
+                        FinishChildReferences(childDictionary, finishedObjects, pendingObjects);
+                        break;
+                    case PdfArray childArray:
+                        FinishChildReferences(childArray, finishedObjects, pendingObjects);
+                        break;
+                }
             }
 
             _document.IrefTable.IsUnderConstruction = false;
@@ -457,46 +473,14 @@ namespace PDFSharper.Pdf.IO
             _document.Trailer.Finish();
         }
 
-        void FinishItemReferences(PdfItem? pdfItem, PdfDocument document, HashSet<PdfObject> finishedObjects)
+        static void AddPendingItem(PdfItem? pdfItem, HashSet<PdfObject> finishedObjects, Stack<PdfObject> pendingObjects)
         {
-            // Only PdfObjects may contain further PdfReferences.
-            if (pdfItem is not PdfObject pdfObject)
-                return;
-#if true
-            // Try to add object to finished objects.
-            // Return, if this object was already processed.
-            if (!finishedObjects.Add(pdfObject))
-                return;
-#else
-            // Return, if this object is already processed.
-            if (finishedObjects.Contains(pdfObject))
-                return;
-
-            // Mark object as processed.
-            finishedObjects.Add(pdfObject);
-#endif
-
-#if true
-            // For PdfDictionary and PdfArray, get and update child references.
-            switch (pdfObject)
-            {
-                case PdfDictionary childDictionary:
-                    FinishChildReferences(childDictionary, finishedObjects);
-                    break;
-                case PdfArray childArray:
-                    FinishChildReferences(childArray, finishedObjects);
-                    break;
-            }
-#else
-            // For PdfDictionary and PdfArray, get and update child references.
-            if (pdfObject is PdfDictionary childDictionary)
-                FinishChildReferences(childDictionary, document, finishedObjects);
-            if (pdfObject is PdfArray childArray)
-                FinishChildReferences(childArray, document, finishedObjects);
-#endif
+            // Only PdfObjects may contain further PdfReferences. Each object is processed once.
+            if (pdfItem is PdfObject pdfObject && finishedObjects.Add(pdfObject))
+                pendingObjects.Push(pdfObject);
         }
 
-        void FinishChildReferences(PdfDictionary dictionary, HashSet<PdfObject> finishedObjects)
+        void FinishChildReferences(PdfDictionary dictionary, HashSet<PdfObject> finishedObjects, Stack<PdfObject> pendingObjects)
         {
             // Dictionary elements are modified inside loop. Avoid "Collection was modified; enumeration operation may not execute" error occuring in net 4.7.2.
             // There is no way to access KeyValuePairs via index natively to use a for loop with.
@@ -513,12 +497,12 @@ namespace PDFSharper.Pdf.IO
                     item = value;
                 }
 
-                // Get and update item’s references.
-                FinishItemReferences(item, _document, finishedObjects);
+                // Get and update item’s references later.
+                AddPendingItem(item, finishedObjects, pendingObjects);
             }
         }
 
-        void FinishChildReferences(PdfArray array, HashSet<PdfObject> finishedObjects)
+        void FinishChildReferences(PdfArray array, HashSet<PdfObject> finishedObjects, Stack<PdfObject> pendingObjects)
         {
             var elements = array.Elements;
             for (var i = 0; i < elements.Count; i++)
@@ -533,8 +517,8 @@ namespace PDFSharper.Pdf.IO
                     item = value;
                 }
 
-                // Get and update item’s references.
-                FinishItemReferences(item, _document, finishedObjects);
+                // Get and update item’s references later.
+                AddPendingItem(item, finishedObjects, pendingObjects);
             }
         }
 

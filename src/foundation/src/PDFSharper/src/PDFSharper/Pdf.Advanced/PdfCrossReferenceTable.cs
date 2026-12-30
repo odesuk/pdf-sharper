@@ -447,7 +447,7 @@ namespace PDFSharper.Pdf.Advanced
             return irefs;
         }
 
-        static int _nestingLevel;
+        int _nestingLevel;
         Dictionary<PdfItem, object?> _overflow = new();
 
         void TransitiveClosureImplementation(Dictionary<PdfItem, object?> objects, PdfObject pdfObject, HashSet<PdfObjectID>? excludedObjects/*, ref int depth*/)

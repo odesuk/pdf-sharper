@@ -467,6 +467,12 @@ namespace PDFSharper.Pdf.IO
                     // And this other dictionary can be wrapped in an object stream.
                     // Makes no sense at all, but some producer apps do it this way.
                     var state = SaveState();
+                    // Reading the length object may read a stream whose length is indirect again, so limit the depth.
+                    // Counted on the document parser to share one limit with all object stream parsers.
+                    if (_documentParser._streamLengthDepth >= MaxStreamLengthDepth)
+                        ParserDiagnostics.ThrowParserException($"Indirect stream lengths are nested deeper than {MaxStreamLengthDepth} levels."); // TODO L10N using PSSR.
+
+                    _documentParser._streamLengthDepth++;
                     try
                     {
                         lengthObject = ReadIndirectObject(reference, suppressObjectOrderExceptions);
@@ -477,6 +483,10 @@ namespace PDFSharper.Pdf.IO
                     {
                         // If somebody came here, please send us your PDF file so that we can fix it (https://github.com/odesuk/pdf-sharper/issues).
                         throw TH.ObjectNotAvailableException_CannotRetrieveStreamLength(ex);
+                    }
+                    finally
+                    {
+                        _documentParser._streamLengthDepth--;
                     }
                     RestoreState(state);
                 }
@@ -641,6 +651,24 @@ namespace PDFSharper.Pdf.IO
         /// Parses whatever comes until the specified stop symbol is reached.
         /// </summary>
         List<PdfItem> ParseObject(Symbol stopSymbol)
+        {
+            // Nested arrays and dictionaries recurse, so limit the depth.
+            // Counted on the document parser to share one limit with all object stream parsers.
+            if (_documentParser._nestingDepth >= MaxNestingDepth)
+                ParserDiagnostics.ThrowParserException($"Arrays and dictionaries are nested deeper than {MaxNestingDepth} levels."); // TODO L10N using PSSR.
+
+            _documentParser._nestingDepth++;
+            try
+            {
+                return ParseItems(stopSymbol);
+            }
+            finally
+            {
+                _documentParser._nestingDepth--;
+            }
+        }
+
+        List<PdfItem> ParseItems(Symbol stopSymbol)
         {
 #if DEBUG_
             ParseObjectCounter++;
@@ -807,18 +835,6 @@ namespace PDFSharper.Pdf.IO
             return Symbol.Eof;
         }
 
-        /// <summary>
-        /// Reads the object ID and the generation and sets it into the specified object.
-        /// </summary>
-        void ReadObjectID(PdfObject? obj)
-        {
-            int objectNumber = ReadInteger();
-            int generationNumber = ReadInteger();
-            ReadSymbol(Symbol.Obj);
-            if (obj != null)
-                obj.SetObjectID(objectNumber, generationNumber);
-        }
-
         PdfItem ReadReference(PdfReference iref, bool includeReferences)
         {
             // Should not come here anymore.
@@ -862,18 +878,6 @@ namespace PDFSharper.Pdf.IO
                 Debug.Assert(false, "ReadInteger founds a long integer.");
             }
 
-            if (symbol == Symbol.R)
-            {
-                Debug.Assert(false, "Should not come here.");
-
-                SizeType position = _lexer.Position;
-                //        MoveToObject(lexer.Token);
-                ReadObjectID(null);
-                int n = ReadInteger();
-                ReadSymbol(Symbol.EndObj);
-                _lexer.Position = position;
-                return n;
-            }
             ParserDiagnostics.HandleUnexpectedToken(_lexer.Token, _lexer.DumpNeighborhoodOfPosition());
             return 0;
         }
@@ -1234,9 +1238,12 @@ namespace PDFSharper.Pdf.IO
 
             ReadSymbol(Symbol.StartXRef);
             // Read position behind 'startxref'.
-            _lexer.Position = ReadSize();
+            var startXRef = ReadSize();
+            _lexer.Position = startXRef;
 
             // Read all trailers.
+            // Offsets of the cross-reference sections already read, so that a /Prev cycle ends.
+            var visitedOffsets = new HashSet<SizeType> { startXRef };
             PdfTrailer? newerTrailer = null;
             while (true)
             {
@@ -1255,6 +1262,12 @@ namespace PDFSharper.Pdf.IO
                 int prev = trailer != null ? trailer.Elements.GetInteger(PdfTrailer.Keys.Prev) : 0;
                 if (prev == 0)
                     break;
+
+                if (!visitedOffsets.Add(prev))
+                {
+                    PDFSharperLogHost.Logger.LogWarning("Cross-reference chain has a cycle at /Prev {Offset}. Stopped reading older sections.", prev);
+                    break;
+                }
 
                 // Continue loading previous trailer and cache this one as the newerTrailer to add its previous trailer.
                 _lexer.Position = prev;
@@ -1691,6 +1704,11 @@ namespace PDFSharper.Pdf.IO
             public SizeType Position;
             public Symbol Symbol;
         }
+
+        const int MaxNestingDepth = 256;
+        int _nestingDepth;
+        const int MaxStreamLengthDepth = 16;
+        int _streamLengthDepth;
 
         readonly PdfDocument _document;
         readonly PdfReaderOptions _options;

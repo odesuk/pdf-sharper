@@ -3,6 +3,7 @@
 
 using System.Collections;
 using PDFSharper.Events;
+using PDFSharper.Internal;
 using PDFSharper.Logging;
 using PDFSharper.Pdf.IO;
 using PDFSharper.Pdf.Advanced;
@@ -552,7 +553,7 @@ namespace PDFSharper.Pdf
             // Promote inheritable values down the page tree
             PdfPage.InheritedValues values = new PdfPage.InheritedValues();
             PdfPage.InheritValues(this, ref values);
-            PdfDictionary[] pages = GetKids(ReferenceNotNull, values, null);
+            PdfDictionary[] pages = GetKids(ReferenceNotNull, values);
 
             // Replace /Pages in catalog by this object.
             // xrefRoot.Value = this;
@@ -578,59 +579,54 @@ namespace PDFSharper.Pdf
         }
 
         /// <summary>
-        /// Recursively converts the page tree into a flat array.
+        /// Converts the page tree into a flat array in document order.
+        /// Uses an explicit stack instead of recursion, so the depth of the tree does not matter.
         /// </summary>
-        static PdfDictionary[] GetKids(PdfReference iref, PdfPage.InheritedValues values, PdfDictionary? parentNotUsed)
+        static PdfDictionary[] GetKids(PdfReference iref, PdfPage.InheritedValues values)
         {
             // TODO: inherit inheritable keys...
-            var kid = (PdfDictionary)iref.Value;
+            List<PdfDictionary> list = new();
+            // Page tree nodes (not pages) already walked: a repeated node means a cycle or a shared subtree.
+            HashSet<PdfDictionary> visitedNodes = new();
+            Stack<(PdfItem Item, PdfPage.InheritedValues Values)> pendingItems = new();
+            pendingItems.Push((iref, values));
 
-#if true
-            string type = kid.Elements.GetName(Keys.Type);
-            if (type == "/Page")
+            while (pendingItems.Count > 0)
             {
-                PdfPage.InheritValues(kid, values);
-                return new PdfDictionary[] { kid };
-            }
+                var (item, inheritedValues) = pendingItems.Pop();
+                var kid = (PdfDictionary)((PdfReference)item).Value;
 
-            // If it has kids, it’s logically not going to be type page.
-            if (String.IsNullOrEmpty(type) && !kid.Elements.ContainsKey("/Kids"))
-            {
+                string type = kid.Elements.GetName(Keys.Type);
+                // If it has kids, it’s logically not going to be type page.
                 // Type is required. If type is missing, assume it is "/Page" and hope it will work.
                 // TODO Implement a "Strict" mode in PDFSharper and don’t do this in "Strict" mode.
-                PdfPage.InheritValues(kid, values);
-                return new PdfDictionary[] { kid };
+                if (type == "/Page" || String.IsNullOrEmpty(type) && !kid.Elements.ContainsKey("/Kids"))
+                {
+                    PdfPage.InheritValues(kid, inheritedValues);
+                    list.Add(kid);
+                    continue;
+                }
+
+                Debug.Assert(type == "/Pages");
+                if (!visitedNodes.Add(kid))
+                    ParserDiagnostics.ThrowParserException($"Invalid page tree: node '{kid.ObjectID}' occurs more than once."); // TODO L10N using PSSR.
+
+                PdfPage.InheritValues(kid, ref inheritedValues);
+                var kids = kid.Elements["/Kids"] as PdfArray;
+
+                if (kids == null)
+                {
+                    if (kid.Elements["/Kids"] is PdfReference xref3)
+                        kids = xref3.Value as PdfArray;
+                }
+
+                Debug.Assert(kids != null, "kids should not be null here anymore. Check PDF file what happened.");
+
+                // Push in reverse order, so that the first kid is processed next.
+                var elements = kids!.Elements;
+                for (int idx = elements.Count - 1; idx >= 0; idx--)
+                    pendingItems.Push((elements[idx], inheritedValues));
             }
-
-#else
-            if (kid.Elements.GetName(Keys.Type) == "/Page")
-            {
-                PdfPage.InheritValues(kid, values);
-                return new PdfDictionary[] { kid };
-            }
-#endif
-
-            Debug.Assert(kid.Elements.GetName(Keys.Type) == "/Pages");
-            PdfPage.InheritValues(kid, ref values);
-            List<PdfDictionary> list = new();
-            var kids = kid.Elements["/Kids"] as PdfArray;
-
-            if (kids == null)
-            {
-                if (kid.Elements["/Kids"] is PdfReference xref3)
-                    kids = xref3.Value as PdfArray;
-            }
-
-            Debug.Assert(kids != null, "kids should not be null here anymore. Check PDF file what happened.");
-
-            foreach (var pdfItem in kids!)
-            {
-                var xref2 = (PdfReference)pdfItem;
-                list.AddRange(GetKids(xref2, values, kid));
-            }
-
-            int count = list.Count;
-            Debug.Assert(count == kid.Elements.GetInteger("/Count"));
             return list.ToArray();
         }
 
