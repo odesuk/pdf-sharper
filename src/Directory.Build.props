@@ -33,6 +33,8 @@
 
   <PropertyGroup>
     <UpdateAssemblyInfo>false</UpdateAssemblyInfo>
+    <!-- Parallel target framework builds race on the build agent's env file (IOException in WriteVersionInfoToBuildLog). Nothing reads those variables. -->
+    <WriteVersionInfoToBuildLog>false</WriteVersionInfoToBuildLog>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(NCrunch)' == '1'">
