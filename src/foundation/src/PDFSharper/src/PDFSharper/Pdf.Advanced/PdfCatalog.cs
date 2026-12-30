@@ -67,9 +67,11 @@ namespace PDFSharper.Pdf.Advanced
             {
                 if (_pages == null)
                 {
-                    _pages = (PdfPages?)Elements.GetValue(Keys.Pages, VCF.CreateIndirect) ?? NRT.ThrowOnNull<PdfPages>();
+                    var pages = (PdfPages?)Elements.GetValue(Keys.Pages, VCF.CreateIndirect) ?? NRT.ThrowOnNull<PdfPages>();
                     if (Owner.IsImported)
-                        _pages.FlattenPageTree();
+                        pages.FlattenPageTree();
+                    // Assigned after flattening, so that a failure is not followed by a half-built page tree.
+                    _pages = pages;
                 }
                 return _pages;
             }
