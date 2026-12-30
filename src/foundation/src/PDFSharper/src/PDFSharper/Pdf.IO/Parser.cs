@@ -642,6 +642,24 @@ namespace PDFSharper.Pdf.IO
         /// </summary>
         List<PdfItem> ParseObject(Symbol stopSymbol)
         {
+            // Nested arrays and dictionaries recurse, so limit the depth.
+            // Counted on the document parser to share one limit with all object stream parsers.
+            if (_documentParser._nestingDepth >= MaxNestingDepth)
+                ParserDiagnostics.ThrowParserException($"Arrays and dictionaries are nested deeper than {MaxNestingDepth} levels."); // TODO L10N using PSSR.
+
+            _documentParser._nestingDepth++;
+            try
+            {
+                return ParseItems(stopSymbol);
+            }
+            finally
+            {
+                _documentParser._nestingDepth--;
+            }
+        }
+
+        List<PdfItem> ParseItems(Symbol stopSymbol)
+        {
 #if DEBUG_
             ParseObjectCounter++;
             Debug.WriteLine(ParseObjectCounter.ToString());
@@ -1691,6 +1709,9 @@ namespace PDFSharper.Pdf.IO
             public SizeType Position;
             public Symbol Symbol;
         }
+
+        const int MaxNestingDepth = 256;
+        int _nestingDepth;
 
         readonly PdfDocument _document;
         readonly PdfReaderOptions _options;
